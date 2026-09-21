@@ -26,7 +26,7 @@
 <meta name="twitter:title" content="Yimun Yuen · UX Engineer &amp; Design System Co-Lead">
 <meta name="twitter:description" content="Portfolio of Yimun Yuen, UX Engineer and Design System Co-Lead in Singapore.">
 <meta name="twitter:image" content="https://yuenyimun.netlify.app/assets/og-image.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171a1c'/%3E%3Ctext x='17' y='45' font-family='Menlo, Consolas, monospace' font-weight='700' font-size='32' fill='%23eef0ea'%3Ey%3C/text%3E%3Ccircle cx='47' cy='45' r='5' fill='%232f5233'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171a1c'/%3E%3Ctext x='15' y='45' font-family='Menlo, Consolas, monospace' font-weight='700' font-size='32' fill='%23eef0ea'%3Ey%3C/text%3E%3Crect x='41' y='20' width='7' height='24' fill='%23a9bb92'/%3E%3C/svg%3E">
 <style>
   @font-face{
     font-family:'IBM Plex Mono'; font-style:normal; font-weight:400;
@@ -165,7 +165,7 @@
   .brand-mark{width:22px; height:22px; flex-shrink:0;}
   .brand-mark rect{fill:var(--color-ink);}
   .brand-mark text{fill:var(--color-paper);}
-  .brand-mark circle{fill:var(--color-system);}
+  .brand-mark rect.brand-cursor{fill:#A9BB92; animation:live-pulse 1.8s ease-in-out infinite;}
   nav.primary-nav{display:flex; gap:var(--space-3); align-items:center;}
   nav.primary-nav a{
     font-size:0.85rem; text-decoration:none; color:var(--color-ink-soft);
@@ -409,6 +409,11 @@
     .shot-row .shot-col{max-width:100%;}
     .shot-row .shot-col.phone{max-width:150px;}
   }
+  .shot-grid{display:grid; grid-template-columns:1fr 1fr; gap:var(--space-3); margin:var(--space-2) 0 var(--space-3);}
+  .shot-grid .shot-img{max-width:100%; margin-top:0;}
+  @media (max-width:640px){
+    .shot-grid{grid-template-columns:1fr;}
+  }
   .case-body .visit-link{margin-top:var(--space-3);}
   .shot-caption{
     font-family:var(--font-mono); font-size:0.78rem; color:var(--color-ink-soft);
@@ -423,11 +428,30 @@
     flex:1; min-width:11rem; background:var(--color-paper);
     border:1px solid var(--color-line); border-radius:var(--radius); padding:0.85rem;
   }
-  .process-step .ptag{
+  .process-step .ptag, .process-timeline-step .ptag{
     font-family:var(--font-mono); font-size:0.66rem; text-transform:uppercase;
     letter-spacing:0.04em; color:var(--color-signal); margin:0 0 0.4rem;
   }
-  .process-step .ptitle{margin:0; font-weight:600; font-size:0.92rem;}
+  .process-step .ptitle, .process-timeline-step .ptitle{margin:0; font-weight:600; font-size:0.92rem;}
+
+  .process-timeline{
+    display:flex; flex-direction:column; margin:0.4rem 0 var(--space-2);
+  }
+  .process-timeline-step{
+    display:grid; grid-template-columns:2rem 1fr; gap:var(--space-2);
+    padding-bottom:var(--space-3); position:relative;
+  }
+  .process-timeline-step:not(:last-child)::before{
+    content:""; position:absolute; left:0.9rem; top:2.1rem; bottom:0;
+    width:1px; background:var(--color-line);
+  }
+  .process-timeline-step .pt-num{
+    width:2rem; height:2rem; border-radius:50%; background:var(--color-paper-raised);
+    border:1px solid var(--color-line); display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-mono); font-size:0.8rem; font-weight:600; color:var(--color-system);
+    flex-shrink:0; position:relative; z-index:1;
+  }
+  .process-timeline-step .pt-body{padding-top:0.2rem;}
   .process-arrow{
     display:flex; align-items:center; justify-content:center;
     color:var(--color-ink-soft); font-family:var(--font-mono); padding:0 0.2rem;
@@ -534,8 +558,8 @@
     <a class="brand" href="#main">
       <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
         <rect width="64" height="64" rx="14"/>
-        <text x="17" y="45" font-family="IBM Plex Mono, monospace" font-weight="700" font-size="32">y</text>
-        <circle cx="47" cy="45" r="5"/>
+        <text x="15" y="45" font-family="IBM Plex Mono, monospace" font-weight="500" font-size="32">y</text>
+        <rect class="brand-cursor" x="41" y="20" width="7" height="24"/>
       </svg>
       yimun<span>·</span>yuen
     </a>
@@ -692,6 +716,8 @@
           <li>Accessibility scanning embedded directly into the CI pipeline, so WCAG 2.1 AA is enforced automatically, not just documented.</li>
           <li>Storybook kept as the living source of truth for every component, state, and usage pattern in code.</li>
           <li>Figma kept as the living source of truth for every design principle, component guideline, and usage pattern in design.</li>
+          <li>Token set maintained as ongoing governance: additions, deprecations, and renames tracked as the platform's needs evolve, not treated as a one-time setup.</li>
+          <li>DS kept AI-ready: Code Connect mappings kept accurate and DS component skills maintained, so any team building with agents gets on-system output instead of improvised code.</li>
         </ul>
 
         <h4>Impact</h4>
@@ -699,34 +725,38 @@
 
         <h4>Visuals</h4>
         <div class="diagram-box">
-          <svg viewBox="0 0 640 220" role="img" aria-labelledby="hubTitle hubDesc">
+          <svg viewBox="0 0 640 280" role="img" aria-labelledby="hubTitle hubDesc">
             <title id="hubTitle">Hub-and-spoke architecture diagram</title>
-            <desc id="hubDesc">A shared Core connects to a public-facing spoke and an internal spoke.</desc>
-            <line x1="320" y1="110" x2="160" y2="50" stroke="#CBD0C6" stroke-width="2"/>
-            <line x1="320" y1="110" x2="480" y2="50" stroke="#CBD0C6" stroke-width="2"/>
-            <line x1="320" y1="110" x2="160" y2="170" stroke="#CBD0C6" stroke-width="2"/>
-            <line x1="320" y1="110" x2="480" y2="170" stroke="#CBD0C6" stroke-width="2"/>
-            <rect x="255" y="80" width="130" height="60" rx="4" fill="#2F5233"/>
-            <text x="320" y="106" text-anchor="middle" fill="#EEF0EA" font-family="IBM Plex Mono, monospace" font-size="13">Core</text>
-            <text x="320" y="124" text-anchor="middle" fill="#DCE6DE" font-family="IBM Plex Mono, monospace" font-size="10">tokens · primitives</text>
+            <desc id="hubDesc">A shared Core connects to two spokes, a public-facing DS and an internal DS. Below, shared CI/CD and Storybook pipelines validate and document both spokes, feeding back up into Core rather than branching off it as spokes themselves.</desc>
 
-            <rect x="90" y="24" width="140" height="52" rx="4" fill="#F8F9F5" stroke="#2F5233" stroke-width="1.5"/>
-            <text x="160" y="46" text-anchor="middle" fill="#171A1C" font-family="IBM Plex Mono, monospace" font-size="12">Public-facing DS</text>
-            <text x="160" y="62" text-anchor="middle" fill="#4B5257" font-family="IBM Plex Mono, monospace" font-size="9">4 service tracks</text>
+            <line x1="320" y1="110" x2="145" y2="76" stroke="#CBD0C6" stroke-width="2"/>
+            <line x1="320" y1="110" x2="495" y2="76" stroke="#CBD0C6" stroke-width="2"/>
 
-            <rect x="410" y="24" width="140" height="52" rx="4" fill="#F8F9F5" stroke="#2F5233" stroke-width="1.5"/>
-            <text x="480" y="46" text-anchor="middle" fill="#171A1C" font-family="IBM Plex Mono, monospace" font-size="12">Internal DS</text>
-            <text x="480" y="62" text-anchor="middle" fill="#4B5257" font-family="IBM Plex Mono, monospace" font-size="9">internal case management</text>
+            <rect x="60" y="20" width="170" height="56" rx="4" fill="#F8F9F5" stroke="#2F5233" stroke-width="1.5"/>
+            <text x="145" y="44" text-anchor="middle" fill="#171A1C" font-family="IBM Plex Mono, monospace" font-size="12">Public-facing DS</text>
+            <text x="145" y="61" text-anchor="middle" fill="#4B5257" font-family="IBM Plex Mono, monospace" font-size="9">4 service tracks</text>
 
-            <rect x="90" y="144" width="140" height="52" rx="4" fill="#F8F9F5" stroke="#D9822B" stroke-width="1.5" stroke-dasharray="4 3"/>
-            <text x="160" y="166" text-anchor="middle" fill="#171A1C" font-family="IBM Plex Mono, monospace" font-size="12">CI/CD</text>
-            <text x="160" y="182" text-anchor="middle" fill="#4B5257" font-family="IBM Plex Mono, monospace" font-size="9">a11y scanning</text>
+            <rect x="410" y="20" width="170" height="56" rx="4" fill="#F8F9F5" stroke="#2F5233" stroke-width="1.5"/>
+            <text x="495" y="44" text-anchor="middle" fill="#171A1C" font-family="IBM Plex Mono, monospace" font-size="12">Internal DS</text>
+            <text x="495" y="61" text-anchor="middle" fill="#4B5257" font-family="IBM Plex Mono, monospace" font-size="9">internal case management</text>
 
-            <rect x="410" y="144" width="140" height="52" rx="4" fill="#F8F9F5" stroke="#D9822B" stroke-width="1.5" stroke-dasharray="4 3"/>
-            <text x="480" y="166" text-anchor="middle" fill="#171A1C" font-family="IBM Plex Mono, monospace" font-size="12">Storybook</text>
-            <text x="480" y="182" text-anchor="middle" fill="#4B5257" font-family="IBM Plex Mono, monospace" font-size="9">living docs</text>
+            <rect x="250" y="110" width="140" height="60" rx="4" fill="#2F5233"/>
+            <text x="320" y="136" text-anchor="middle" fill="#EEF0EA" font-family="IBM Plex Mono, monospace" font-size="13">Core</text>
+            <text x="320" y="154" text-anchor="middle" fill="#DCE6DE" font-family="IBM Plex Mono, monospace" font-size="10">tokens · primitives</text>
+
+            <line x1="320" y1="170" x2="320" y2="204" stroke="#D9822B" stroke-width="2" stroke-dasharray="4 3"/>
+            <rect x="256" y="182" width="128" height="15" fill="var(--color-paper)"/>
+            <text x="320" y="192" text-anchor="middle" fill="#9C5216" font-family="IBM Plex Mono, monospace" font-size="9">validates &amp; documents</text>
+
+            <rect x="140" y="204" width="160" height="52" rx="4" fill="#F8F9F5" stroke="#D9822B" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="220" y="226" text-anchor="middle" fill="#171A1C" font-family="IBM Plex Mono, monospace" font-size="12">CI/CD</text>
+            <text x="220" y="242" text-anchor="middle" fill="#4B5257" font-family="IBM Plex Mono, monospace" font-size="9">a11y scanning</text>
+
+            <rect x="340" y="204" width="160" height="52" rx="4" fill="#F8F9F5" stroke="#D9822B" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="420" y="226" text-anchor="middle" fill="#171A1C" font-family="IBM Plex Mono, monospace" font-size="12">Storybook</text>
+            <text x="420" y="242" text-anchor="middle" fill="#4B5257" font-family="IBM Plex Mono, monospace" font-size="9">living docs</text>
           </svg>
-          <p class="diagram-caption">Redrawn from the platform's architecture model: Core, spokes, and the two pipelines that keep them honest.</p>
+          <p class="diagram-caption">Redrawn from the platform's architecture model: Core connects to the two real spokes; CI/CD and Storybook are shared pipelines underneath, validating and documenting both, not spokes themselves.</p>
         </div>
 
         <div class="shot-row">
@@ -750,9 +780,9 @@
     <details class="case">
       <summary>
         <div class="case-heading">
-          <p class="case-tag">Self-initiated</p>
+          <p class="case-tag">Self-initiated · Present</p>
           <h3>The Design Harness</h3>
-          <p class="summary-line">A design harness that closes the loop between Figma and the real component library. Prototypes get built, reviewed, and synced back on-system, so dev handoff is a working screen instead of a mockup to rebuild.</p>
+          <p class="summary-line">A design harness that runs every request through the same gated pipeline (intent, plan approval, build, compliance review), so a prototype either meets the bar or it doesn't ship. Dev handoff is a working screen instead of a mockup to rebuild.</p>
           <div class="voice-swap">
             <p class="caption" data-show="systematic">14 workflow + 23 component skills · 55 tiered rules checked before review</p>
             <p class="caption" data-show="personal">Built because I wanted design and code to stay one conversation, not two handoffs.</p>
@@ -761,95 +791,76 @@
         <span class="expand-icon" aria-hidden="true">+</span>
       </summary>
       <div class="case-body">
+        <h4>Role &amp; stack</h4>
+        <p>Creator &amp; maintainer: designed and built the harness solo, from the gated build pipeline to the skill suite that runs it.</p>
+        <div class="stack-row">
+          <span class="chip">Vue 3</span><span class="chip">Claude Code</span><span class="chip">Skills</span><span class="chip">npx skills</span>
+        </div>
+
         <h4>The problem</h4>
         <p>Prototypes lived in Figma; the real product lived in a Vue component library most designers couldn't touch. Every handoff meant an engineer re-interpreting a mockup from scratch, with no guarantee the result matched the design or the design system, and designers without GitLab access couldn't even check for themselves.</p>
 
         <h4>What I built</h4>
         <ul>
-          <li>A design harness: a closed loop between Figma and the real component library, not a one-way handoff. A decision gets built in real components, reviewed against the system, and can sync straight back into Figma as design frames.</li>
+          <li>A design harness: the same gated pipeline for every request (clarify intent, get the plan approved, build, then an automatic compliance check), so a prototype is either genuinely on-system or it doesn't ship.</li>
           <li>A pre-configured Vue 3 app, distributed as a zip, deployable with a single <code>npm run deploy</code> (the environment the loop runs in).</li>
           <li>A suite of AI-agent skills that move work around that loop: Figma to working code, working code back to Figma, and compliance checks at either end.</li>
         </ul>
 
         <h4>The loop</h4>
-        <div class="process-flow">
-          <div class="process-step">
-            <p class="ptag">Always first</p>
-            <p class="ptitle">Define what we're building</p>
+        <p>Every request runs through the same shape: clarify intent, choose a direction, get the plan approved, build, then check compliance automatically. Here's the real pipeline, not an idealised diagram.</p>
+        <div class="process-timeline">
+          <div class="process-timeline-step">
+            <div class="pt-num">1</div>
+            <div class="pt-body">
+              <p class="ptag">Intent</p>
+              <p class="ptitle">Route the request, or brief it directly, producing the doc every skill downstream reads</p>
+            </div>
           </div>
-          <div class="process-arrow">→</div>
-          <div class="process-step">
-            <p class="ptag">Depends what we have</p>
-            <p class="ptitle">Explore directions, or build from Figma</p>
+          <div class="process-timeline-step">
+            <div class="pt-num">2</div>
+            <div class="pt-body">
+              <p class="ptag">Diverge or build</p>
+              <p class="ptitle">Explore directions in prose, or build straight from a Figma frame</p>
+            </div>
           </div>
-          <div class="process-arrow">→</div>
-          <div class="process-step">
-            <p class="ptag">Optional, after</p>
-            <p class="ptitle">Structured review before it's "done"</p>
+          <div class="process-timeline-step">
+            <div class="pt-num">3</div>
+            <div class="pt-body">
+              <p class="ptag">Plan approval · full path only</p>
+              <p class="ptitle">Target screens and component mapping, approved before a single file is written</p>
+            </div>
+          </div>
+          <div class="process-timeline-step">
+            <div class="pt-num">4</div>
+            <div class="pt-body">
+              <p class="ptag">Implement</p>
+              <p class="ptitle">The approved plan becomes real Vue code, DS components and tokens only</p>
+            </div>
+          </div>
+          <div class="process-timeline-step">
+            <div class="pt-num">5</div>
+            <div class="pt-body">
+              <p class="ptag">Compliance review · full path only</p>
+              <p class="ptitle">Runs automatically against the shared checklist: pass or fail, advisory only</p>
+            </div>
           </div>
         </div>
-        <p>From review, a prototype has two exits: <code>/design-to-figma</code> syncs it back into Figma as design frames so the file matches what actually works, or it goes straight to an engineer. Because it's already real Vue code built from real components, handoff is the loop closing, not a rebuild.</p>
-        <p>Multi-step service flows get built as a full flow in one go instead. Same starting point either way. It's a working prototype rather than a click-through on purpose: stakeholders see the real interaction instead of a mockup they have to imagine functioning, and whatever breaks under real use shows up before launch, not after.</p>
-
-        <div class="diagram-box">
-          <svg viewBox="0 0 640 320" role="img" aria-labelledby="loopTitle loopDesc">
-            <title id="loopTitle">The design harness loop</title>
-            <desc id="loopDesc">A Figma file builds into real Vue components, gets reviewed against the design system, then either syncs back into Figma or hands off to an engineer as working code.</desc>
-
-            <defs>
-              <marker id="arrowNeutral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M0,0 L10,5 L0,10 z" fill="#CBD0C6"/>
-              </marker>
-              <marker id="arrowSystem" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M0,0 L10,5 L0,10 z" fill="#2F5233"/>
-              </marker>
-              <marker id="arrowSignal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M0,0 L10,5 L0,10 z" fill="#D9822B"/>
-              </marker>
-            </defs>
-
-            <line x1="200" y1="58" x2="435" y2="58" stroke="#CBD0C6" stroke-width="2" marker-end="url(#arrowNeutral)"/>
-            <text x="317" y="48" text-anchor="middle" fill="#4B5257" font-family="IBM Plex Mono, monospace" font-size="9">/design-from-figma</text>
-
-            <line x1="500" y1="86" x2="378" y2="142" stroke="#CBD0C6" stroke-width="2" marker-end="url(#arrowNeutral)"/>
-            <text x="470" y="108" text-anchor="middle" fill="#4B5257" font-family="IBM Plex Mono, monospace" font-size="9">/design-review</text>
-
-            <line x1="258" y1="142" x2="95" y2="88" stroke="#D9822B" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrowSignal)"/>
-            <text x="130" y="128" text-anchor="middle" fill="#9C5216" font-family="IBM Plex Mono, monospace" font-size="9">/design-to-figma · sync</text>
-
-            <line x1="320" y1="198" x2="320" y2="248" stroke="#2F5233" stroke-width="2" marker-end="url(#arrowSystem)"/>
-            <text x="382" y="226" text-anchor="middle" fill="#2F5233" font-family="IBM Plex Mono, monospace" font-size="9">ships as code</text>
-
-            <rect x="40" y="30" width="160" height="56" rx="4" fill="#F8F9F5" stroke="#2F5233" stroke-width="1.5"/>
-            <text x="120" y="54" text-anchor="middle" fill="#171A1C" font-family="IBM Plex Mono, monospace" font-size="12">Figma</text>
-            <text x="120" y="70" text-anchor="middle" fill="#4B5257" font-family="IBM Plex Mono, monospace" font-size="9">design file</text>
-
-            <rect x="440" y="30" width="160" height="56" rx="4" fill="#F8F9F5" stroke="#2F5233" stroke-width="1.5"/>
-            <text x="520" y="54" text-anchor="middle" fill="#171A1C" font-family="IBM Plex Mono, monospace" font-size="12">Real components</text>
-            <text x="520" y="70" text-anchor="middle" fill="#4B5257" font-family="IBM Plex Mono, monospace" font-size="9">Vue prototype</text>
-
-            <rect x="240" y="142" width="160" height="56" rx="4" fill="#2F5233"/>
-            <text x="320" y="166" text-anchor="middle" fill="#EEF0EA" font-family="IBM Plex Mono, monospace" font-size="12">Review</text>
-            <text x="320" y="182" text-anchor="middle" fill="#DCE6DE" font-family="IBM Plex Mono, monospace" font-size="9">against DS rules</text>
-
-            <rect x="240" y="250" width="160" height="56" rx="4" fill="#F8F9F5" stroke="#D9822B" stroke-width="1.5" stroke-dasharray="4 3"/>
-            <text x="320" y="274" text-anchor="middle" fill="#171A1C" font-family="IBM Plex Mono, monospace" font-size="12">Handoff</text>
-            <text x="320" y="290" text-anchor="middle" fill="#4B5257" font-family="IBM Plex Mono, monospace" font-size="9">real code, not a mockup</text>
-          </svg>
-          <p class="diagram-caption">The loop: a Figma file becomes a real Vue prototype, gets reviewed against the design system, then either syncs back into Figma or hands off to an engineer already working.</p>
-        </div>
+        <p>A <strong>quick prototype</strong> (visual only, not wired into the app) can stop after step 2. A <strong>full prototype</strong> can't ship without clearing the plan-approval gate and the compliance review. On top of that pipeline, a deeper review is available any time a designer wants one: every lens of the critique skill on a built screen, a review pass before a Figma handoff, or a developer's pre-PR audit in the production repo.</p>
+        <p>Multi-step service flows get built as a full flow in one go instead of screen by screen. Same starting point either way. It's a working prototype rather than a click-through on purpose: stakeholders see the real interaction instead of a mockup they have to imagine functioning, and whatever breaks under real use shows up before launch, not after.</p>
 
         <h4>Skills designers can call directly</h4>
         <div class="skill-grid">
           <div class="skill-card"><p class="sk-name">/design-brief</p><p class="sk-desc">Defining the context before building it. Determines the intent, users, flow, screens, states and constrains.</p></div>
           <div class="skill-card"><p class="sk-name">/design-explore</p><p class="sk-desc">See real options before committing to a direction.</p></div>
           <div class="skill-card"><p class="sk-name">/design-from-figma</p><p class="sk-desc">Turns a single Figma frame, screenshot, or plain description into a working Vue page.</p></div>
+          <div class="skill-card"><p class="sk-name">/design-form-builder</p><p class="sk-desc">Builds a form directly when there's no Figma source to start from.</p></div>
           <div class="skill-card"><p class="sk-name">/design-review</p><p class="sk-desc">Audits a Figma frame against the design system's standards before a developer ever sees it.</p></div>
           <div class="skill-card"><p class="sk-name">/design-to-figma</p><p class="sk-desc">Pushes a working Vue prototype back into Figma as design frames.</p></div>
           <div class="skill-card"><p class="sk-name">/ds-whats-available</p><p class="sk-desc">Checks whether a design system component already covers this before anyone builds a one-off.</p></div>
           <div class="skill-card"><p class="sk-name">/ds-onboarding</p><p class="sk-desc">Not sure where to start? Describe the task and it routes to the right skill.</p></div>
           <div class="skill-card"><p class="sk-name">/ds-compliance-check</p><p class="sk-desc">A pre-PR audit of a Vue component against DS rules.</p></div>
-          <div class="skill-card"><p class="sk-name">/ds-critique</p><p class="sk-desc">A design quality review against the design system's standards.</p></div>
+          <div class="skill-card"><p class="sk-name">/design-critique</p><p class="sk-desc">Four review lenses on a built screen. Compliance runs automatically; Copy, Flow, and Hierarchy are opt-in.</p></div>
         </div>
 
         <h4>The unglamorous parts</h4>
@@ -858,14 +869,10 @@
         <h4>Impact</h4>
         <p>Extends what the design system can support without adding headcount, and turns dev handoff from a rebuild into a sync: what ships is what got designed.</p>
 
-        <div class="stack-row">
-          <span class="chip">Vue 3</span><span class="chip">Claude Code</span><span class="chip">Skills</span><span class="chip">npx skills</span>
-        </div>
-
         <div class="shot-row">
           <div class="shot-col">
             <div class="shot-img">
-              <img loading="lazy" src="assets/wins-design-harness.png" alt="Landing page for the WINS Design Harness, showing its before-and-after diagram and skill counts" />
+              <img loading="lazy" src="assets/wins-design-harness.png" alt="Landing page for the design harness, showing its before-and-after diagram and skill counts" />
             </div>
             <p class="shot-caption">The harness's own reference site: 14 workflow skills and 23 component skills, checked against 55 tiered rules before an agent-built screen reaches a reviewer.</p>
           </div>
@@ -883,9 +890,9 @@
     <details class="case">
       <summary>
         <div class="case-heading">
-          <p class="case-tag">Self-initiated</p>
+          <p class="case-tag">Self-initiated · Present</p>
           <h3>Design System Search Bot</h3>
-          <p class="summary-line">A designer-facing bot that answers "why" questions about the design system straight from the live docs — and escalates to a human instead of guessing when nothing's documented.</p>
+          <p class="summary-line">A designer-facing bot that answers "why" questions about the design system straight from the live docs, and escalates to a human instead of guessing when nothing's documented.</p>
           <div class="voice-swap">
             <p class="caption" data-show="systematic">Nuxt 4 + Gemini · retrieval-first, no vector DB, escalates instead of hallucinating</p>
             <p class="caption" data-show="personal">Built so "why does this guideline exist" stops being a message to me at 11pm.</p>
@@ -894,30 +901,57 @@
         <span class="expand-icon" aria-hidden="true">+</span>
       </summary>
       <div class="case-body">
+        <h4>Role &amp; stack</h4>
+        <p>Creator &amp; maintainer: built and self-hosted the bot solo, from retrieval to the Gemini-backed Ask AI layer.</p>
+        <div class="stack-row">
+          <span class="chip">Nuxt 4</span><span class="chip">Vue 3</span><span class="chip">Gemini API</span><span class="chip">BM25 search</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span><span class="chip">Telegram Bot API</span>
+        </div>
+
         <h4>The problem</h4>
-        <p>Designers had one way to ask "why" about a guideline or a component choice: message me directly, and wait. Precedent and rationale lived across guideline docs, component reference docs, and people's heads — nothing searchable, and no way to tell a well-documented answer from someone's best guess.</p>
+        <p>Designers had one way to ask "why" about a guideline or a component choice: message me directly, and wait. Precedent and rationale lived across guideline docs, component reference docs, and people's heads. Nothing searchable, and no way to tell a well-documented answer from someone's best guess.</p>
 
         <h4>What I built</h4>
         <ul>
-          <li>A self-hosted bot, on the web and on Telegram, that reads the DS guideline docs and component reference docs live at refresh time — nothing copied or re-hosted, so there's nothing to fall out of sync.</li>
+          <li>A self-hosted bot, on the web and on Telegram, that reads the DS guideline docs and component reference docs live at refresh time: nothing copied or re-hosted, so there's nothing to fall out of sync.</li>
           <li>Two ways to ask: <strong>Search</strong>, keyword retrieval that always returns real matched documentation text, and <strong>Ask AI</strong>, which synthesizes an answer from those same retrieved docs via Gemini, sources cited, falling back to Search if the AI call fails.</li>
           <li>Same governance discipline as the rest of the DS: if nothing's documented, it says so and escalates to a person instead of inventing an answer.</li>
         </ul>
 
         <h4>The architecture call</h4>
-        <p>The guideline and component docs come to under 100 files — small enough to stuff directly into the prompt with a cache breakpoint, so repeat questions don't re-pay for those tokens, rather than standing up a vector database and an embedding pipeline for retrieval. Search itself runs on plain keyword matching against that same in-memory corpus, no LLM call at all. The plan is to revisit real retrieval only if the corpus outgrows full-context stuffing — not before.</p>
+        <p>The guideline and component docs come to under 100 files, small enough to stuff directly into the prompt with a cache breakpoint, so repeat questions don't re-pay for those tokens, rather than standing up a vector database and an embedding pipeline for retrieval. Search itself runs on plain keyword matching against that same in-memory corpus, no LLM call at all. The plan is to revisit real retrieval only if the corpus outgrows full-context stuffing, not before.</p>
 
         <h4>The pivot</h4>
-        <p>The original plan was one endpoint that called an LLM to synthesize every answer. It shipped retrieval-only first instead — no LLM, no API key, nothing leaves the network — because whether an internal tool in a government context could call an external LLM API at all was still an open compliance question, owned by someone out of reach at the time. Retrieval-only needed neither answer, so it unblocked a working, demoable pilot immediately. Ask AI shipped later, once a key and a clear answer existed, as an addition rather than a rewrite.</p>
+        <p>The original plan was one endpoint that called an LLM to synthesize every answer. It shipped retrieval-only first instead (no LLM, no API key, nothing leaves the network) because whether an internal tool in a government context could call an external LLM API at all was still an open compliance question, owned by someone out of reach at the time. Retrieval-only needed neither answer, so it unblocked a working, demoable pilot immediately. Ask AI shipped later, once a key and a clear answer existed, as an addition rather than a rewrite.</p>
 
         <h4>Where it stands</h4>
-        <p>In pilot with a small group of designers ahead of a wider rollout, gated behind a shared login. An admin dashboard tracks question volume by source (Search / Ask AI / Telegram), match rate, and 👍/👎 feedback, so whether it's actually answering things is a number, not a guess. One risk it doesn't hide: component reference docs are hand-maintained, not generated from source, so a stale doc could produce a confidently wrong answer without tripping the escalation path — flagged as a watch-item, not solved preemptively.</p>
+        <p>In pilot with a small group of designers ahead of a wider rollout, gated behind a shared login. An admin dashboard tracks question volume by source (Search / Ask AI / Telegram), match rate, and 👍/👎 feedback, so whether it's actually answering things is a number, not a guess. One risk it doesn't hide: component reference docs are hand-maintained, not generated from source, so a stale doc could produce a confidently wrong answer without tripping the escalation path. Flagged as a watch-item, not solved preemptively.</p>
 
-        <div class="stack-row">
-          <span class="chip">Nuxt 4</span><span class="chip">Vue 3</span><span class="chip">Gemini API</span><span class="chip">BM25 search</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span><span class="chip">Telegram Bot API</span>
+        <div class="shot-grid">
+          <div class="shot-col">
+            <div class="shot-img">
+              <img loading="lazy" src="assets/ds-search-bot-main.png" alt="Home screen of the design system search bot, with a question field and Search or Ask AI buttons" />
+            </div>
+            <p class="shot-caption">Home screen: one question field, two ways to answer it. "Not sure? Check with Yimun or Maw" is right there, not buried.</p>
+          </div>
+          <div class="shot-col">
+            <div class="shot-img">
+              <img loading="lazy" src="assets/ds-search-bot-ask-ai.png" alt="Ask AI chat screen showing a synthesized answer with a cited guideline source" />
+            </div>
+            <p class="shot-caption">Ask AI: a synthesized answer citing the exact guideline doc it came from, with a follow-up field for digging further.</p>
+          </div>
+          <div class="shot-col">
+            <div class="shot-img">
+              <img loading="lazy" src="assets/ds-search-bot-guidelines.png" alt="A guideline document result showing the rationale and usage rules for a modal component" />
+            </div>
+            <p class="shot-caption">Search mode: the real guideline doc, matched and returned as-is, not paraphrased.</p>
+          </div>
+          <div class="shot-col">
+            <div class="shot-img">
+              <img loading="lazy" src="assets/ds-search-bot-component.png" alt="A component reference result showing props, types, and defaults for a modal component" />
+            </div>
+            <p class="shot-caption">Component reference docs surface the same way, right down to props and defaults.</p>
+          </div>
         </div>
-
-        <div class="shot-slot">Screenshots coming soon — still in pilot.</div>
       </div>
     </details>
 
@@ -937,14 +971,14 @@
       </summary>
       <div class="case-body">
         <h4>TERMS+ (2018 – 2022)</h4>
-        <p>Rebuilt the platform's visual design and responsive layouts in React.js, HTML, and SCSS. Developed dashboards, forms, and custom widgets (inputs, timelines, charts) and integrated them with backend services through RESTful APIs. Delivered research-informed UI improvements that reduced workflow friction for banks and traders making time-sensitive decisions.</p>
+        <p>Frontend Engineer: rebuilt the platform's visual design and responsive layouts in React.js, HTML, and SCSS. Developed dashboards, forms, and custom widgets (inputs, timelines, charts) and integrated them with backend services through RESTful APIs. Delivered research-informed UI improvements that reduced workflow friction for banks and traders making time-sensitive decisions.</p>
 
         <div class="stack-row">
           <span class="chip">React.js</span><span class="chip">SCSS</span><span class="chip">HTML</span><span class="chip">Java</span><span class="chip">Struts</span><span class="chip">RESTful APIs</span>
         </div>
 
         <h4>TERMS (2010 – 2018)</h4>
-        <p>Built backend services in Java and Struts and frontend features in jQuery, JavaScript, and JSP for a risk assessment and regulatory reporting platform. Partnered directly with business analysts and end users to translate real requirements into system enhancements, improving reporting accuracy for banks.</p>
+        <p>Software Engineer: built backend services in Java and Struts and frontend features in jQuery, JavaScript, and JSP for a risk assessment and regulatory reporting platform. Partnered directly with business analysts and end users to translate real requirements into system enhancements, improving reporting accuracy for banks.</p>
 
         <div class="stack-row">
           <span class="chip">jQuery</span><span class="chip">Javascript</span><span class="chip">JSP</span><span class="chip">Java</span><span class="chip">Struts</span>
@@ -1265,7 +1299,7 @@
 
 <footer class="wrap">
   <span>Yuen Yimun · UX Engineer &amp; Design System Co-Lead</span>
-  <span>Site v1.1 · last shipped 14 Sep 2026</span>
+  <span>Site v1.2 · last shipped 21 Sep 2026</span>
 </footer>
 
 <script>
