@@ -1,1326 +1,262 @@
 <!DOCTYPE html>
-<html lang="en" data-voice="systematic">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
+  // Set the theme before the first paint, so dark mode doesn't flash white.
   (function(){
-    try{
-      var stored = localStorage.getItem('theme');
-      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      var theme = (stored === 'dark' || stored === 'light') ? stored : (prefersDark ? 'dark' : 'light');
-      document.documentElement.setAttribute('data-theme', theme);
-    }catch(e){}
+    var t; try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
   })();
 </script>
 <title>Yimun Yuen · UX Engineer &amp; Design System Co-Lead</title>
-<meta name="description" content="Portfolio of Yimun Yuen, UX Engineer and Design System Co-Lead in Singapore.">
+<meta name="description" content="Portfolio of Yimun Yuen, UX engineer and design system co-lead in Singapore.">
+<link rel="canonical" href="https://yuenyimun.netlify.app/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yuenyimun.netlify.app/">
 <meta property="og:title" content="Yimun Yuen · UX Engineer &amp; Design System Co-Lead">
-<meta property="og:description" content="Portfolio of Yimun Yuen, UX Engineer and Design System Co-Lead in Singapore.">
+<meta property="og:description" content="Portfolio of Yimun Yuen, UX engineer and design system co-lead in Singapore.">
 <meta property="og:image" content="https://yuenyimun.netlify.app/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="I design the system, build it, then teach AI to use it. Yimun Yuen, UX Engineer and Design System Co-Lead.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Yimun Yuen · UX Engineer &amp; Design System Co-Lead">
-<meta name="twitter:description" content="Portfolio of Yimun Yuen, UX Engineer and Design System Co-Lead in Singapore.">
-<meta name="twitter:image" content="https://yuenyimun.netlify.app/assets/og-image.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171a1c'/%3E%3Ctext x='15' y='45' font-family='Menlo, Consolas, monospace' font-weight='700' font-size='32' fill='%23eef0ea'%3Ey%3C/text%3E%3Crect x='41' y='20' width='7' height='24' fill='%23a9bb92'/%3E%3C/svg%3E">
-<style>
-  @font-face{
-    font-family:'IBM Plex Mono'; font-style:normal; font-weight:400;
-    font-display:swap; src:url('assets/fonts/ibm-plex-mono-400.woff2') format('woff2');
-  }
-  @font-face{
-    font-family:'IBM Plex Mono'; font-style:normal; font-weight:500;
-    font-display:swap; src:url('assets/fonts/ibm-plex-mono-500.woff2') format('woff2');
-  }
-  @font-face{
-    font-family:'EB Garamond'; font-style:italic; font-weight:400;
-    font-display:swap; src:url('assets/fonts/eb-garamond-400italic.woff2') format('woff2');
-  }
-  @font-face{
-    font-family:'Public Sans'; font-style:normal; font-weight:400 700;
-    font-display:swap; src:url('assets/fonts/public-sans-variable.woff2') format('woff2');
-  }
-  :root{
-    --color-ink:#171A1C;
-    --color-ink-soft:#4B5257;
-    --color-paper:#EEF0EA;
-    --color-paper-raised:#F8F9F5;
-    --color-line:#CBD0C6;
-    --color-system:#2F5233;
-    --color-system-soft:#DCE6DE;
-    --color-signal:#9C5216;
-    --color-signal-soft:#F6E3CB;
-    --color-code:#356870;
-    --color-code-soft:#DCEBEA;
-    --color-verified:#4C7A57;
-    --color-verified-soft:#DCE9DE;
-
-    --font-display:'EB Garamond', serif;
-    --font-body:'Public Sans', sans-serif;
-    --font-mono:'IBM Plex Mono', monospace;
-
-    --space-1:0.5rem;
-    --space-2:1rem;
-    --space-3:1.75rem;
-    --space-4:3rem;
-    --space-5:5rem;
-    --space-6:8rem;
-
-    --radius:2px;
-    --max-w:72rem;
-  }
-
-  @media (prefers-reduced-motion: reduce){
-    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
-  }
-
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --color-ink:#EDEFEA;
-      --color-ink-soft:#A6ACA5;
-      --color-paper:#14171A;
-      --color-paper-raised:#1C2023;
-      --color-line:#33383B;
-      --color-system:#A9BB92;
-      --color-system-soft:#26301F;
-      --color-signal:#E08A5E;
-      --color-signal-soft:#3B2317;
-      --color-code:#6BB0B6;
-      --color-code-soft:#16282A;
-      --color-verified:#7CB588;
-      --color-verified-soft:#1B2A1E;
-    }
-  }
-  :root[data-theme="dark"]{
-    --color-ink:#EDEFEA;
-    --color-ink-soft:#A6ACA5;
-    --color-paper:#14171A;
-    --color-paper-raised:#1C2023;
-    --color-line:#33383B;
-    --color-system:#A9BB92;
-    --color-system-soft:#26301F;
-    --color-signal:#E08A5E;
-    --color-signal-soft:#3B2317;
-    --color-code:#6BB0B6;
-    --color-code-soft:#16282A;
-    --color-verified:#7CB588;
-    --color-verified-soft:#1B2A1E;
-  }
-
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:var(--color-paper);
-    color:var(--color-ink);
-    font-family:var(--font-body);
-    font-size:16px;
-    line-height:1.55;
-    -webkit-font-smoothing:antialiased;
-  }
-  img,svg{max-width:100%;display:block;}
-  a{color:inherit;}
-  .skip-link{
-    position:absolute; left:-999px; top:0;
-    background:var(--color-ink); color:var(--color-paper);
-    padding:0.75rem 1.25rem; z-index:100; font-family:var(--font-mono); font-size:0.85rem;
-  }
-  .skip-link:focus{left:1rem; top:1rem;}
-
-  :focus-visible{
-    outline:3px solid var(--color-signal);
-    outline-offset:2px;
-  }
-
-  .wrap{max-width:var(--max-w); margin:0 auto; padding:0 var(--space-3);}
-
-  /* ---------- Topbar ---------- */
-  .topbar{
-    position:sticky; top:0; z-index:50;
-    background:rgba(238,240,234,0.92);
-    backdrop-filter:blur(6px);
-    border-bottom:1px solid var(--color-line);
-  }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]) .topbar{background:rgba(20,23,26,0.92);}
-  }
-  :root[data-theme="dark"] .topbar{background:rgba(20,23,26,0.92);}
-  .topbar .wrap{
-    display:grid; grid-template-columns:1fr auto 1fr; align-items:center;
-    padding-top:var(--space-2); padding-bottom:var(--space-2);
-    gap:var(--space-2);
-  }
-  .topbar .brand{justify-self:start;}
-  .topbar .toggles{justify-self:end;}
-  .brand{
-    display:flex; align-items:center; gap:0.55rem;
-    font-family:var(--font-mono); font-size:0.85rem; letter-spacing:0.02em;
-    text-decoration:none; color:var(--color-ink); font-weight:500;
-  }
-  .brand span{color:var(--color-system);}
-  .brand-mark{width:22px; height:22px; flex-shrink:0;}
-  .brand-mark rect{fill:var(--color-ink);}
-  .brand-mark text{fill:var(--color-paper);}
-  .brand-mark rect.brand-cursor{fill:#A9BB92; animation:live-pulse 1.8s ease-in-out infinite;}
-  nav.primary-nav{display:flex; gap:var(--space-3); align-items:center;}
-  nav.primary-nav a{
-    font-size:0.85rem; text-decoration:none; color:var(--color-ink-soft);
-    font-family:var(--font-mono);
-  }
-  nav.primary-nav a:hover{color:var(--color-ink);}
-
-  .nav-toggle{display:none;}
-  .nav-toggle summary{
-    list-style:none; cursor:pointer; user-select:none;
-    font-family:var(--font-mono); font-size:0.85rem; color:var(--color-ink);
-    border:1px solid var(--color-line); border-radius:var(--radius);
-    padding:0.45rem 0.75rem;
-  }
-  .nav-toggle summary::-webkit-details-marker{display:none;}
-  .nav-toggle summary::after{content:"▾"; margin-left:0.5em; font-size:0.75em;}
-  .nav-toggle[open] summary::after{content:"▴";}
-  nav.mobile-nav{display:flex; flex-direction:column; align-items:flex-start; gap:0.9rem;}
-  nav.mobile-nav a{
-    font-size:0.85rem; text-decoration:none; color:var(--color-ink-soft);
-    font-family:var(--font-mono);
-  }
-  nav.mobile-nav a:hover{color:var(--color-ink);}
-
-  .voice-toggle{
-    display:flex; align-items:center; gap:0.6rem;
-    font-family:var(--font-mono); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em;
-    color:var(--color-ink-soft);
-  }
-  .voice-toggle .switch{
-    position:relative; width:52px; height:26px; flex-shrink:0;
-  }
-  .voice-toggle input{
-    position:absolute; opacity:0; width:100%; height:100%; margin:0; cursor:pointer;
-  }
-  .voice-toggle .track{
-    position:absolute; top:0; right:0; bottom:0; left:0; background:var(--color-system); border-radius:999px;
-    transition:background 0.2s ease;
-  }
-  .voice-toggle .thumb{
-    position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%;
-    background:var(--color-paper-raised); transition:transform 0.2s ease;
-    box-shadow:0 1px 2px rgba(0,0,0,0.3);
-  }
-  .voice-toggle input:checked ~ .track{background:var(--color-signal);}
-  .voice-toggle input:checked ~ .thumb{transform:translateX(26px);}
-  .voice-toggle input:focus-visible ~ .track{outline:3px solid var(--color-ink); outline-offset:2px;}
-  .voice-label{white-space:nowrap;}
-  .voice-label-stack{display:grid;}
-  .voice-label-stack .voice-label{
-    grid-area:1/1; display:block !important; visibility:hidden;
-  }
-  html[data-voice="systematic"] .voice-label-stack .voice-label[data-show="systematic"],
-  html[data-voice="personal"] .voice-label-stack .voice-label[data-show="personal"]{
-    visibility:visible;
-  }
-
-  .theme-toggle{
-    display:flex; align-items:center; gap:0.6rem;
-    font-family:var(--font-mono); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em;
-    color:var(--color-ink-soft);
-  }
-  .theme-toggle .switch{
-    position:relative; width:52px; height:26px; flex-shrink:0;
-  }
-  .theme-toggle input{
-    position:absolute; opacity:0; width:100%; height:100%; margin:0; cursor:pointer;
-  }
-  .theme-toggle .track{
-    position:absolute; top:0; right:0; bottom:0; left:0; background:var(--color-line); border-radius:999px;
-    transition:background 0.2s ease;
-  }
-  .theme-toggle .thumb{
-    position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%;
-    background:var(--color-paper-raised); transition:transform 0.2s ease;
-    box-shadow:0 1px 2px rgba(0,0,0,0.3);
-  }
-  .theme-toggle input:checked ~ .track{background:var(--color-code);}
-  .theme-toggle input:checked ~ .thumb{transform:translateX(26px);}
-  .theme-toggle input:focus-visible ~ .track{outline:3px solid var(--color-ink); outline-offset:2px;}
-  .theme-label{white-space:nowrap;}
-  .theme-label-stack{display:grid;}
-  .theme-label-stack .theme-label{
-    grid-area:1/1; display:block !important; visibility:hidden;
-  }
-  :root[data-theme="light"] .theme-label-stack .theme-label[data-theme-show="light"],
-  :root[data-theme="dark"] .theme-label-stack .theme-label[data-theme-show="dark"]{
-    visibility:visible;
-  }
-
-  .toggles{display:flex; align-items:center; gap:0.9rem; flex-wrap:wrap;}
-
-  /* toggle-driven content */
-  [data-show]{display:none;}
-  html[data-voice="systematic"] [data-show="systematic"]{display:block;}
-  html[data-voice="personal"] [data-show="personal"]{display:block;}
-  html[data-voice="systematic"] span[data-show="systematic"]{display:inline;}
-  html[data-voice="personal"] span[data-show="personal"]{display:inline;}
-
-  /* hover-to-preview: local, temporary override of the toggle-driven content above */
-  .voice-swap{display:grid;}
-  .voice-swap > [data-show]{
-    grid-area:1/1; display:block !important;
-    opacity:0; visibility:hidden; pointer-events:none;
-    transition:opacity 0.15s ease, visibility 0s linear 0.15s;
-  }
-  html[data-voice="systematic"] .voice-swap > [data-show="systematic"],
-  html[data-voice="personal"] .voice-swap > [data-show="personal"]{
-    opacity:1; visibility:visible; pointer-events:auto;
-    transition:opacity 0.15s ease, visibility 0s linear 0s;
-  }
-  @media (hover:hover){
-    html[data-voice="systematic"] .voice-swap:hover > [data-show],
-    html[data-voice="personal"] .voice-swap:hover > [data-show]{
-      opacity:0; visibility:hidden; pointer-events:none;
-      transition:opacity 0.15s ease, visibility 0s linear 0.15s;
-    }
-    html[data-voice="systematic"] .voice-swap:hover > [data-show="personal"],
-    html[data-voice="personal"] .voice-swap:hover > [data-show="systematic"]{
-      opacity:1; visibility:visible; pointer-events:auto;
-      transition:opacity 0.15s ease, visibility 0s linear 0s;
-    }
-  }
-
-  /* ---------- Hero ---------- */
-  .hero.wrap{padding-top:var(--space-6); padding-bottom:var(--space-5); margin-top:0;}
-  .eyebrow{
-    font-family:var(--font-mono); font-size:0.78rem; letter-spacing:0.08em;
-    text-transform:uppercase; color:var(--color-system); margin:0 0 var(--space-2);
-  }
-  .hero h1{
-    font-family:var(--font-display); font-weight:400; font-style:italic;
-    font-size:clamp(2.2rem, 5vw, 3.6rem); line-height:1.22; margin:0 0 var(--space-3);
-    padding-bottom:0.1em; max-width:42rem; color:var(--color-ink);
-  }
-  .hero .sub{
-    font-size:1.15rem; color:var(--color-ink-soft); max-width:38rem; margin:0 0 var(--space-4);
-  }
-  .hero-meta{
-    display:flex; flex-wrap:wrap; gap:var(--space-4);
-    font-family:var(--font-mono); font-size:0.85rem; color:var(--color-ink-soft);
-    margin-top:var(--space-2); padding-top:var(--space-3);
-  }
-  .hero-meta strong{display:block; color:var(--color-ink); font-family:var(--font-body); font-size:0.95rem; font-weight:600;}
-  .cta-row{display:flex; gap:var(--space-2); margin-bottom:var(--space-4); flex-wrap:wrap;}
-  .btn{
-    display:inline-flex; align-items:center; gap:0.4rem;
-    font-family:var(--font-mono); font-size:0.85rem; text-decoration:none;
-    padding:0.7rem 1.1rem; border-radius:var(--radius); border:1px solid var(--color-ink);
-  }
-  .btn-primary{background:var(--color-ink); color:var(--color-paper);}
-  .btn-primary:hover{background:var(--color-system); border-color:var(--color-system);}
-  .btn-ghost{background:transparent; color:var(--color-ink);}
-  .btn-ghost:hover{background:var(--color-paper-raised);}
-
-  /* ---------- Section shell ---------- */
-  section.wrap{padding-top:var(--space-5); padding-bottom:var(--space-5); margin-top:var(--space-3);}
-  .section-head{margin:var(--space-2) 0 var(--space-4); max-width:40rem;}
-  .section-tag{
-    font-family:var(--font-mono); font-size:0.75rem; text-transform:uppercase;
-    letter-spacing:0.08em; color:var(--color-system); margin:0 0 0.5rem;
-  }
-  .section-head h2{
-    font-family:var(--font-display); font-style:italic; font-weight:400;
-    font-size:clamp(1.7rem,3vw,2.3rem); margin:0 0 0.5rem;
-  }
-  .section-head p{color:var(--color-ink-soft); margin:0;}
-
-  /* ---------- Changelog / timeline ---------- */
-  .changelog{list-style:none; margin:0; padding:0; border-top:1px solid var(--color-line);}
-  .changelog li{
-    display:grid; grid-template-columns:6rem 1fr; gap:var(--space-3);
-    padding:var(--space-3) 0; border-bottom:1px solid var(--color-line);
-  }
-  .changelog .ver{
-    font-family:var(--font-mono); font-weight:500; color:var(--color-system); font-size:1.05rem;
-  }
-  .changelog .role{font-weight:600; margin:0 0 0.15rem;}
-  .changelog .org{color:var(--color-ink-soft); font-size:0.9rem; margin:0 0 0.5rem; font-family:var(--font-mono);}
-  .changelog .note{margin:0; color:var(--color-ink-soft);}
-  @media (max-width:640px){
-    .changelog li{grid-template-columns:1fr;}
-  }
-
-  /* ---------- Case study cards ---------- */
-  .case{
-    border:1px solid var(--color-line); border-radius:var(--radius);
-    background:var(--color-paper-raised); margin-bottom:var(--space-3);
-    overflow:hidden;
-  }
-  .case summary{
-    list-style:none; cursor:pointer; padding:var(--space-3); display:flex; gap:var(--space-3);
-    align-items:flex-start; justify-content:space-between;
-  }
-  .case summary::-webkit-details-marker{display:none;}
-  .case summary:hover{background:var(--color-paper);}
-  .case-heading{flex:1; min-width:0;}
-  .case-tag{
-    font-family:var(--font-mono); font-size:0.72rem; text-transform:uppercase;
-    letter-spacing:0.06em; color:var(--color-signal); margin:0 0 0.35rem;
-  }
-  .case h3{font-family:var(--font-body); font-size:1.25rem; font-weight:700; margin:0 0 0.4rem;}
-  .case .summary-line{margin:0; color:var(--color-ink-soft);}
-  .case .caption{
-    font-family:var(--font-mono); font-size:0.82rem; color:var(--color-system);
-    margin:0.6rem 0 0;
-  }
-  .case[open] .caption[data-show]{color:var(--color-ink-soft);}
-  .case .expand-icon{
-    font-family:var(--font-mono); font-size:1.4rem; line-height:1; color:var(--color-ink-soft);
-    flex-shrink:0; transition:transform 0.15s ease; margin-top:0.15rem;
-  }
-  .case[open] .expand-icon{transform:rotate(45deg);}
-
-  .case-body{padding:0 var(--space-3) var(--space-3); border-top:1px solid var(--color-line);}
-  .case-body h4{
-    font-family:var(--font-mono); font-size:0.78rem; text-transform:uppercase;
-    letter-spacing:0.06em; color:var(--color-ink-soft); margin:var(--space-3) 0 0.5rem;
-  }
-  .case-body p{margin:0 0 0.6rem;}
-  .case-body ul{margin:0 0 0.6rem; padding-left:1.1rem;}
-  .case-body li{margin-bottom:0.4rem;}
-  .stack-row{display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.3rem;}
-  .chip{
-    font-family:var(--font-mono); font-size:0.75rem; padding:0.25rem 0.6rem;
-    background:var(--color-system-soft); color:var(--color-system); border-radius:999px;
-  }
-
-  .shot-img{
-    border:1px solid var(--color-line); border-radius:var(--radius);
-    margin-top:var(--space-2); overflow:hidden; background:var(--color-paper);
-    max-width:520px;
-  }
-  .shot-img img{width:100%; display:block;}
-  .shot-row{display:flex; gap:var(--space-3); flex-wrap:wrap; margin:var(--space-2) 0 var(--space-3);}
-  .shot-row .shot-col{flex:1 1 240px; max-width:50%;}
-  .shot-row .shot-img{max-width:100%; margin-top:0;}
-  .shot-row .shot-col.phone{flex:0 1 300px; max-width:300px;}
-  @media (max-width:640px){
-    .shot-row{flex-direction:column;}
-    .shot-row .shot-col{max-width:100%;}
-    .shot-row .shot-col.phone{max-width:150px;}
-  }
-  .shot-grid{display:grid; grid-template-columns:1fr 1fr; gap:var(--space-3); margin:var(--space-2) 0 var(--space-3);}
-  .shot-grid .shot-img{max-width:100%; margin-top:0;}
-  @media (max-width:640px){
-    .shot-grid{grid-template-columns:1fr;}
-  }
-  .case-body .visit-link{margin-top:var(--space-3);}
-  .shot-caption{
-    font-family:var(--font-mono); font-size:0.78rem; color:var(--color-ink-soft);
-    margin:0.5rem 0 var(--space-2);
-  }
-
-  .process-flow{
-    display:flex; align-items:stretch; gap:var(--space-2); flex-wrap:wrap;
-    margin:0.4rem 0 var(--space-2);
-  }
-  .process-step{
-    flex:1; min-width:11rem; background:var(--color-paper);
-    border:1px solid var(--color-line); border-radius:var(--radius); padding:0.85rem;
-  }
-  .process-step .ptag, .process-timeline-step .ptag{
-    font-family:var(--font-mono); font-size:0.66rem; text-transform:uppercase;
-    letter-spacing:0.04em; color:var(--color-signal); margin:0 0 0.4rem;
-  }
-  .process-step .ptitle, .process-timeline-step .ptitle{margin:0; font-weight:600; font-size:0.92rem;}
-
-  .process-timeline{
-    display:flex; flex-direction:column; margin:0.4rem 0 var(--space-2);
-  }
-  .process-timeline-step{
-    display:grid; grid-template-columns:2rem 1fr; gap:var(--space-2);
-    padding-bottom:var(--space-3); position:relative;
-  }
-  .process-timeline-step:not(:last-child)::before{
-    content:""; position:absolute; left:0.9rem; top:2.1rem; bottom:0;
-    width:1px; background:var(--color-line);
-  }
-  .process-timeline-step .pt-num{
-    width:2rem; height:2rem; border-radius:50%; background:var(--color-paper-raised);
-    border:1px solid var(--color-line); display:flex; align-items:center; justify-content:center;
-    font-family:var(--font-mono); font-size:0.8rem; font-weight:600; color:var(--color-system);
-    flex-shrink:0; position:relative; z-index:1;
-  }
-  .process-timeline-step .pt-body{padding-top:0.2rem;}
-  .process-arrow{
-    display:flex; align-items:center; justify-content:center;
-    color:var(--color-ink-soft); font-family:var(--font-mono); padding:0 0.2rem;
-  }
-  @media (max-width:640px){ .process-arrow{display:none;} }
-
-  .skill-grid{
-    display:grid; grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));
-    gap:0.6rem; margin:0.4rem 0 var(--space-2);
-  }
-  .skill-card{
-    background:var(--color-paper); border:1px solid var(--color-line);
-    border-radius:var(--radius); padding:0.7rem 0.8rem;
-  }
-  .skill-card .sk-name{
-    font-family:var(--font-mono); font-size:0.75rem; color:var(--color-code); margin:0 0 0.3rem;
-  }
-  .skill-card .sk-desc{margin:0; font-size:0.83rem; color:var(--color-ink-soft); line-height:1.4;}
-
-  .live-dot{
-    display:inline-block; width:6px; height:6px; border-radius:50%;
-    background:var(--color-verified); margin-right:0.45em;
-    animation:live-pulse 1.8s ease-in-out infinite;
-  }
-
-  .shot-slot{
-    border:1px dashed var(--color-line); border-radius:var(--radius);
-    padding:var(--space-3); text-align:center; color:var(--color-ink-soft);
-    font-family:var(--font-mono); font-size:0.8rem; margin-top:var(--space-2);
-    background:repeating-linear-gradient(135deg, transparent, transparent 8px, rgba(0,0,0,0.02) 8px, rgba(0,0,0,0.02) 16px);
-  }
-
-  .diagram-box{
-    border:1px solid var(--color-line); border-radius:var(--radius);
-    padding:var(--space-3); margin-top:var(--space-2); background:var(--color-paper);
-  }
-  .diagram-caption{font-family:var(--font-mono); font-size:0.75rem; color:var(--color-ink-soft); margin-top:0.6rem;}
-
-  @keyframes live-pulse{
-    0%, 100%{opacity:1;}
-    50%{opacity:0.35;}
-  }
-
-  /* ---------- Token panels (skills + personal) ---------- */
-  .token-panel{background:var(--color-paper-raised); border:1px solid var(--color-line); border-radius:var(--radius); padding:var(--space-3);}
-  .token-group{margin-bottom:var(--space-3);}
-  .token-group:last-child{margin-bottom:0;}
-  .token-group-name{
-    font-family:var(--font-mono); font-size:0.78rem; color:var(--color-system);
-    margin:0 0 0.6rem;
-  }
-  .token-list{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:0.5rem;}
-  .token-list li{
-    font-family:var(--font-mono); font-size:0.82rem; background:var(--color-paper);
-    border:1px solid var(--color-line); border-radius:var(--radius); padding:0.35rem 0.65rem;
-  }
-  .token-list li .k{color:var(--color-ink-soft);}
-  .token-list li .v{color:var(--color-ink);}
-
-  .personal-panel .token-list li{background:var(--color-signal-soft); border-color:var(--color-signal-soft);}
-  .personal-panel .token-group-name{color:var(--color-signal);}
-
-  .bridge-line{
-    font-family:var(--font-mono); font-size:0.85rem; color:var(--color-ink-soft);
-    margin-top:var(--space-4); border-top:1px dashed var(--color-line);
-    padding-top:var(--space-3); margin-bottom:var(--space-3);
-  }
-
-  /* ---------- Contact ---------- */
-  .contact-grid{display:flex; flex-wrap:wrap; gap:var(--space-4); align-items:flex-end; justify-content:space-between;}
-  .contact-lead{
-    font-family:var(--font-display); font-style:italic; font-size:clamp(1.6rem,3.5vw,2.2rem);
-    max-width:30rem; margin:0;
-  }
-  .contact-links{display:flex; flex-direction:column; gap:0.6rem; font-family:var(--font-mono); font-size:0.95rem;}
-  .contact-links a{text-decoration:underline; text-decoration-color:var(--color-line);}
-  .contact-links a:hover{text-decoration-color:var(--color-signal);}
-
-  footer.wrap{
-    margin-top:var(--space-6);
-    border-top:1px solid var(--color-line); padding-top:var(--space-3); padding-bottom:var(--space-4);
-    font-family:var(--font-mono); font-size:0.75rem; color:var(--color-ink-soft);
-    display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;
-  }
-
-  @media (max-width:640px){
-    .topbar .wrap{display:flex; flex-direction:row; justify-content:space-between; gap:var(--space-2); flex-wrap:wrap;}
-    nav.primary-nav{display:none;}
-    .nav-toggle{position:relative; display:block;}
-    .nav-toggle[open] nav.mobile-nav{
-      position:absolute; top:calc(100% + 0.5rem); left:0; min-width:12rem;
-      background:var(--color-paper-raised); border:1px solid var(--color-line);
-      border-radius:var(--radius); padding:1rem 1.25rem; z-index:60;
-    }
-    .contact-grid{align-items:flex-start;}
-  }
-</style>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
 
-<header class="topbar">
-  <div class="wrap">
-    <a class="brand" href="#main">
-      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-        <rect width="64" height="64" rx="14"/>
-        <text x="15" y="45" font-family="IBM Plex Mono, monospace" font-weight="500" font-size="32">y</text>
-        <rect class="brand-cursor" x="41" y="20" width="7" height="24"/>
-      </svg>
-      yimun<span>·</span>yuen
-    </a>
-    <nav class="primary-nav" aria-label="Section navigation">
-      <a href="#work">Work</a>
-      <a href="#side-projects">Side projects</a>
-      <a href="#tokens">Tokens</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <details class="nav-toggle">
-      <summary>Menu</summary>
-      <nav class="mobile-nav" aria-label="Section navigation">
-        <a href="#work">Work</a>
-        <a href="#side-projects">Side projects</a>
-        <a href="#tokens">Tokens</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </details>
-    <div class="toggles">
-      <label class="voice-toggle">
-        <span class="voice-label-stack">
-          <span class="voice-label" data-show="systematic">Systematic</span>
-          <span class="voice-label" data-show="personal">Personal</span>
-        </span>
-        <span class="switch">
-          <input type="checkbox" id="voiceSwitch" aria-label="Toggle between systematic and personal tone">
-          <span class="track" aria-hidden="true"></span>
-          <span class="thumb" aria-hidden="true"></span>
-        </span>
-      </label>
-      <label class="theme-toggle">
-        <span class="theme-label-stack">
-          <span class="theme-label" data-theme-show="light">Light</span>
-          <span class="theme-label" data-theme-show="dark">Dark</span>
-        </span>
-        <span class="switch">
-          <input type="checkbox" id="themeSwitch" aria-label="Toggle between light and dark theme">
-          <span class="track" aria-hidden="true"></span>
-          <span class="thumb" aria-hidden="true"></span>
-        </span>
-      </label>
-    </div>
-  </div>
-</header>
-
+<div class="page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="w header-bar">
+<a class="brand" href="index.html" aria-current="page"><img src="assets/logo.svg" alt="" width="36" height="36">Yimun Yuen</a>
+<nav id="site-nav" class="links site-nav" aria-label="Main"><a class="nav-link" href="#toolkit">Work</a><a class="nav-link" href="#side">Side projects</a><a class="nav-link" href="#about">About</a><a class="nav-link" href="#changelog">Experience</a><a class="nav-link" href="#tokens">Skills</a><a class="nav-link" href="#contact">Contact</a></nav>
+<div class="btns header-buttons">
+<button class="button-quiet" type="button" data-theme-toggle>Dark mode</button>
+<button type="button" class="menu button-quiet" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>Menu</button></div>
+</div></header>
 <main id="main">
-
-  <!-- ===================== HERO ===================== -->
-  <section class="hero wrap" style="border-top:none;">
-    <p class="eyebrow">UX Engineer &amp; Design System Co-Lead · Singapore</p>
-
-    <h1 class="voice-swap">
-      <span data-show="systematic">I build the systems that let 11 product teams ship one consistent product.</span>
-      <span data-show="personal">Twenty years translating between designers, engineers, and legacy systems that refuse to cooperate.</span>
-    </h1>
-
-    <p class="sub voice-swap">
-      <span data-show="systematic">Vue.js, Figma, and governance for a government agency's services platform. Architecture, accessibility, and tooling that scales without adding headcount.</span>
-      <span data-show="personal">By day I keep a government design system from falling apart. By night, I teach an app to translate my cat. Same instinct, different stakes.</span>
-    </p>
-
-    <div class="cta-row">
-      <a class="btn btn-primary" href="#work">View case studies</a>
-      <a class="btn btn-ghost" href="#contact">Get in touch</a>
-    </div>
-
-    <div class="hero-meta">
-      <div><strong>Based in</strong>Singapore</div>
-      <div><strong>Currently</strong>A government agency design system, since Dec 2022</div>
-      <div><strong>Experience</strong>20 yrs in design &amp; front-end</div>
-    </div>
-  </section>
-
-  <!-- ===================== TIMELINE ===================== -->
-  <section class="wrap" id="about">
-    <div class="section-head">
-      <p class="section-tag">Changelog</p>
-      <h2>Four releases, one throughline</h2>
-      <p>Every version added a new discipline without dropping the last one.</p>
-    </div>
-
-    <ol class="changelog">
-      <li>
-        <span class="ver">v4.0</span>
-        <div>
-          <p class="role">UX Engineer · Design System Co-Lead</p>
-          <p class="org">National Digital Services Team · Dec 2022 – Present</p>
-          <p class="note">Co-leading the design system behind a five-track government agency platform, spanning 11 product teams.</p>
-        </div>
-      </li>
-      <li>
-        <span class="ver">v3.0</span>
-        <div>
-          <p class="role">Frontend Engineer</p>
-          <p class="org">Triquesta Pte Ltd · Jan 2018 – Nov 2022</p>
-          <p class="note">Rebuilt the visual and interaction layer in React.js for TERMS+, the platform's evolution for banks and traders assessing financial risk.</p>
-        </div>
-      </li>
-      <li>
-        <span class="ver">v2.0</span>
-        <div>
-          <p class="role">Software Engineer</p>
-          <p class="org">Triquesta Pte Ltd · Sep 2010 – Dec 2018</p>
-          <p class="note">Built backend services and frontend features in Java, Struts, and JSP for TERMS, a risk assessment and regulatory reporting platform for banks.</p>
-        </div>
-      </li>
-      <li>
-        <span class="ver">v1.0</span>
-        <div>
-          <p class="role">UI Designer</p>
-          <p class="org">Triquesta Pte Ltd · Sep 2006 – Feb 2009</p>
-          <p class="note">Shaped the visual identity and interface for a bank product-risk assessment system, and built the first reusable UI widgets for it, from a blank canvas.</p>
-        </div>
-      </li>
-    </ol>
-  </section>
-
-  <!-- ===================== WORK / CASE STUDIES ===================== -->
-  <section class="wrap" id="work">
-    <div class="section-head">
-      <p class="section-tag">Selected work</p>
-      <h2>Case studies</h2>
-      <p>Three chapters, expanded. Toggle the tone above if you want the short version of why each one mattered.</p>
-    </div>
-
-    <!-- Case A: National design system -->
-    <details class="case" open>
-      <summary>
-        <div class="case-heading">
-          <p class="case-tag">Flagship · Dec 2022 – Present</p>
-          <h3>Government Agency Design System</h3>
-          <p class="summary-line">The shared design system for a five-track government agency platform, used daily by 11 product teams.</p>
-          <div class="voice-swap">
-            <p class="caption" data-show="systematic">11 product teams, 5 tracks · WCAG 2.1 AA, hub-and-spoke architecture</p>
-            <p class="caption" data-show="personal">The part of my job where I get to say "no, we already built a component for that."</p>
-          </div>
-        </div>
-        <span class="expand-icon" aria-hidden="true">+</span>
-      </summary>
-      <div class="case-body">
-        <h4>Role &amp; stack</h4>
-        <p>UX Engineer, Design System Co-Lead: own architecture and governance for the public-facing DS platform (a colleague owns the internal side).</p>
-        <div class="stack-row">
-          <span class="chip">Vue.js</span><span class="chip">Figma variables</span><span class="chip">Code Connect</span><span class="chip">Storybook</span><span class="chip">GitLab CI/CD</span><span class="chip">Skills</span>
-        </div>
-
-        <h4>The situation</h4>
-        <p>The platform consolidates several categories of government transactions, plus an internal case-management system, out of legacy systems and into one unified experience, spread across 11 product teams.</p>
-
-        <h4>Approach</h4>
-        <ul>
-          <li>Hub-and-spoke architecture: a shared Core plus separate public-facing and internal spokes, so platform-specific needs don't fracture the shared foundation.</li>
-          <li>Figma variables chosen over static color styles for long-term scalability as the library grows.</li>
-          <li>Accessibility scanning embedded directly into the CI pipeline, so WCAG 2.1 AA is enforced automatically, not just documented.</li>
-          <li>Storybook kept as the living source of truth for every component, state, and usage pattern in code.</li>
-          <li>Figma kept as the living source of truth for every design principle, component guideline, and usage pattern in design.</li>
-          <li>Token set maintained as ongoing governance: additions, deprecations, and renames tracked as the platform's needs evolve, not treated as a one-time setup.</li>
-          <li>DS kept AI-ready: Code Connect mappings kept accurate and DS component skills maintained, so any team building with agents gets on-system output instead of improvised code.</li>
-        </ul>
-
-        <h4>Impact</h4>
-        <p>Reduced onboarding time and design inconsistencies across teams that had previously been working from separate, drifting patterns.</p>
-
-        <h4>Visuals</h4>
-        <div class="diagram-box">
-          <svg viewBox="0 0 640 280" role="img" aria-labelledby="hubTitle hubDesc">
-            <title id="hubTitle">Hub-and-spoke architecture diagram</title>
-            <desc id="hubDesc">A shared Core connects to two spokes, a public-facing DS and an internal DS. Below, shared CI/CD and Storybook pipelines validate and document both spokes, feeding back up into Core rather than branching off it as spokes themselves.</desc>
-
-            <line x1="320" y1="110" x2="145" y2="76" stroke="#CBD0C6" stroke-width="2"/>
-            <line x1="320" y1="110" x2="495" y2="76" stroke="#CBD0C6" stroke-width="2"/>
-
-            <rect x="60" y="20" width="170" height="56" rx="4" fill="#F8F9F5" stroke="#2F5233" stroke-width="1.5"/>
-            <text x="145" y="44" text-anchor="middle" fill="#171A1C" font-family="IBM Plex Mono, monospace" font-size="12">Public-facing DS</text>
-            <text x="145" y="61" text-anchor="middle" fill="#4B5257" font-family="IBM Plex Mono, monospace" font-size="9">4 service tracks</text>
-
-            <rect x="410" y="20" width="170" height="56" rx="4" fill="#F8F9F5" stroke="#2F5233" stroke-width="1.5"/>
-            <text x="495" y="44" text-anchor="middle" fill="#171A1C" font-family="IBM Plex Mono, monospace" font-size="12">Internal DS</text>
-            <text x="495" y="61" text-anchor="middle" fill="#4B5257" font-family="IBM Plex Mono, monospace" font-size="9">internal case management</text>
-
-            <rect x="250" y="110" width="140" height="60" rx="4" fill="#2F5233"/>
-            <text x="320" y="136" text-anchor="middle" fill="#EEF0EA" font-family="IBM Plex Mono, monospace" font-size="13">Core</text>
-            <text x="320" y="154" text-anchor="middle" fill="#DCE6DE" font-family="IBM Plex Mono, monospace" font-size="10">tokens · primitives</text>
-
-            <line x1="320" y1="170" x2="320" y2="204" stroke="#D9822B" stroke-width="2" stroke-dasharray="4 3"/>
-            <rect x="256" y="182" width="128" height="15" fill="var(--color-paper)"/>
-            <text x="320" y="192" text-anchor="middle" fill="#9C5216" font-family="IBM Plex Mono, monospace" font-size="9">validates &amp; documents</text>
-
-            <rect x="140" y="204" width="160" height="52" rx="4" fill="#F8F9F5" stroke="#D9822B" stroke-width="1.5" stroke-dasharray="4 3"/>
-            <text x="220" y="226" text-anchor="middle" fill="#171A1C" font-family="IBM Plex Mono, monospace" font-size="12">CI/CD</text>
-            <text x="220" y="242" text-anchor="middle" fill="#4B5257" font-family="IBM Plex Mono, monospace" font-size="9">a11y scanning</text>
-
-            <rect x="340" y="204" width="160" height="52" rx="4" fill="#F8F9F5" stroke="#D9822B" stroke-width="1.5" stroke-dasharray="4 3"/>
-            <text x="420" y="226" text-anchor="middle" fill="#171A1C" font-family="IBM Plex Mono, monospace" font-size="12">Storybook</text>
-            <text x="420" y="242" text-anchor="middle" fill="#4B5257" font-family="IBM Plex Mono, monospace" font-size="9">living docs</text>
-          </svg>
-          <p class="diagram-caption">Redrawn from the platform's architecture model: Core connects to the two real spokes; CI/CD and Storybook are shared pipelines underneath, validating and documenting both, not spokes themselves.</p>
-        </div>
-
-        <div class="shot-row">
-          <div class="shot-col">
-            <div class="shot-img">
-            <img loading="lazy" src="assets/figma.jpg" alt="Figma screen of Typography guideline" />
-            </div>
-          <p class="shot-caption">Figma: the Typography guideline page with the token collection open. The same set of roles (primary, secondary, tertiary, disabled, inverse, link, error, warning) shown here against type rather than colour.</p>
-          </div>
-          <div class="shot-col">
-            <div class="shot-img">
-              <img loading="lazy" src="assets/storybook.png" alt="Storybook screen of a documented component" />
-            </div>
-          <p class="shot-caption">Storybook: a component documented with every state, prop, and control, versioned so teams know exactly which release they're building against.</p>
-          </div>
-        </div>
-      </div>
-    </details>
-
-    <!-- Case B: Tooling -->
-    <details class="case">
-      <summary>
-        <div class="case-heading">
-          <p class="case-tag">Self-initiated · Present</p>
-          <h3>The Design Harness</h3>
-          <p class="summary-line">A design harness that runs every request through the same gated pipeline (intent, plan approval, build, compliance review), so a prototype either meets the bar or it doesn't ship. Dev handoff is a working screen instead of a mockup to rebuild.</p>
-          <div class="voice-swap">
-            <p class="caption" data-show="systematic">14 workflow + 23 component skills · 55 tiered rules checked before review</p>
-            <p class="caption" data-show="personal">Built because I wanted design and code to stay one conversation, not two handoffs.</p>
-          </div>
-        </div>
-        <span class="expand-icon" aria-hidden="true">+</span>
-      </summary>
-      <div class="case-body">
-        <h4>Role &amp; stack</h4>
-        <p>Creator &amp; maintainer: designed and built the harness solo, from the gated build pipeline to the skill suite that runs it.</p>
-        <div class="stack-row">
-          <span class="chip">Vue 3</span><span class="chip">Claude Code</span><span class="chip">Skills</span><span class="chip">npx skills</span>
-        </div>
-
-        <h4>The problem</h4>
-        <p>Prototypes lived in Figma; the real product lived in a Vue component library most designers couldn't touch. Every handoff meant an engineer re-interpreting a mockup from scratch, with no guarantee the result matched the design or the design system, and designers without GitLab access couldn't even check for themselves.</p>
-
-        <h4>What I built</h4>
-        <ul>
-          <li>A design harness: the same gated pipeline for every request (clarify intent, get the plan approved, build, then an automatic compliance check), so a prototype is either genuinely on-system or it doesn't ship.</li>
-          <li>A pre-configured Vue 3 app, distributed as a zip, deployable with a single <code>npm run deploy</code> (the environment the loop runs in).</li>
-          <li>A suite of AI-agent skills that move work around that loop: Figma to working code, working code back to Figma, and compliance checks at either end.</li>
-        </ul>
-
-        <h4>The loop</h4>
-        <p>Every request runs through the same shape: clarify intent, choose a direction, get the plan approved, build, then check compliance automatically. Here's the real pipeline, not an idealised diagram.</p>
-        <div class="process-timeline">
-          <div class="process-timeline-step">
-            <div class="pt-num">1</div>
-            <div class="pt-body">
-              <p class="ptag">Intent</p>
-              <p class="ptitle">Route the request, or brief it directly, producing the doc every skill downstream reads</p>
-            </div>
-          </div>
-          <div class="process-timeline-step">
-            <div class="pt-num">2</div>
-            <div class="pt-body">
-              <p class="ptag">Diverge or build</p>
-              <p class="ptitle">Explore directions in prose, or build straight from a Figma frame</p>
-            </div>
-          </div>
-          <div class="process-timeline-step">
-            <div class="pt-num">3</div>
-            <div class="pt-body">
-              <p class="ptag">Plan approval · full path only</p>
-              <p class="ptitle">Target screens and component mapping, approved before a single file is written</p>
-            </div>
-          </div>
-          <div class="process-timeline-step">
-            <div class="pt-num">4</div>
-            <div class="pt-body">
-              <p class="ptag">Implement</p>
-              <p class="ptitle">The approved plan becomes real Vue code, DS components and tokens only</p>
-            </div>
-          </div>
-          <div class="process-timeline-step">
-            <div class="pt-num">5</div>
-            <div class="pt-body">
-              <p class="ptag">Compliance review · full path only</p>
-              <p class="ptitle">Runs automatically against the shared checklist: pass or fail, advisory only</p>
-            </div>
-          </div>
-        </div>
-        <p>A <strong>quick prototype</strong> (visual only, not wired into the app) can stop after step 2. A <strong>full prototype</strong> can't ship without clearing the plan-approval gate and the compliance review. On top of that pipeline, a deeper review is available any time a designer wants one: every lens of the critique skill on a built screen, a review pass before a Figma handoff, or a developer's pre-PR audit in the production repo.</p>
-        <p>Multi-step service flows get built as a full flow in one go instead of screen by screen. Same starting point either way. It's a working prototype rather than a click-through on purpose: stakeholders see the real interaction instead of a mockup they have to imagine functioning, and whatever breaks under real use shows up before launch, not after.</p>
-
-        <h4>Skills designers can call directly</h4>
-        <div class="skill-grid">
-          <div class="skill-card"><p class="sk-name">/design-brief</p><p class="sk-desc">Defining the context before building it. Determines the intent, users, flow, screens, states and constrains.</p></div>
-          <div class="skill-card"><p class="sk-name">/design-explore</p><p class="sk-desc">See real options before committing to a direction.</p></div>
-          <div class="skill-card"><p class="sk-name">/design-from-figma</p><p class="sk-desc">Turns a single Figma frame, screenshot, or plain description into a working Vue page.</p></div>
-          <div class="skill-card"><p class="sk-name">/design-form-builder</p><p class="sk-desc">Builds a form directly when there's no Figma source to start from.</p></div>
-          <div class="skill-card"><p class="sk-name">/design-review</p><p class="sk-desc">Audits a Figma frame against the design system's standards before a developer ever sees it.</p></div>
-          <div class="skill-card"><p class="sk-name">/design-to-figma</p><p class="sk-desc">Pushes a working Vue prototype back into Figma as design frames.</p></div>
-          <div class="skill-card"><p class="sk-name">/ds-whats-available</p><p class="sk-desc">Checks whether a design system component already covers this before anyone builds a one-off.</p></div>
-          <div class="skill-card"><p class="sk-name">/ds-onboarding</p><p class="sk-desc">Not sure where to start? Describe the task and it routes to the right skill.</p></div>
-          <div class="skill-card"><p class="sk-name">/ds-compliance-check</p><p class="sk-desc">A pre-PR audit of a Vue component against DS rules.</p></div>
-          <div class="skill-card"><p class="sk-name">/design-critique</p><p class="sk-desc">Four review lenses on a built screen. Compliance runs automatically; Copy, Flow, and Hierarchy are opt-in.</p></div>
-        </div>
-
-        <h4>The unglamorous parts</h4>
-        <p>Getting <code>npx skills add</code> working from a private, self-hosted GitLab instance meant working around a broken <code>.well-known/</code> path on GitLab Pages. Solved with SSH Git URLs instead. Separately, fixed a <code>SELF_SIGNED_CERT_IN_CHAIN</code> error blocking Claude Code behind the corporate proxy via <code>NODE_EXTRA_CA_CERTS</code>.</p>
-
-        <h4>Impact</h4>
-        <p>Extends what the design system can support without adding headcount, and turns dev handoff from a rebuild into a sync: what ships is what got designed.</p>
-
-        <div class="shot-row">
-          <div class="shot-col">
-            <div class="shot-img">
-              <img loading="lazy" src="assets/wins-design-harness.png" alt="Landing page for the design harness, showing its before-and-after diagram and skill counts" />
-            </div>
-            <p class="shot-caption">The harness's own reference site: 14 workflow skills and 23 component skills, checked against 55 tiered rules before an agent-built screen reaches a reviewer.</p>
-          </div>
-          <div class="shot-col">
-            <div class="shot-img">
-              <img loading="lazy" src="assets/skills.png" alt="Screenshot of the starter kit's README opened alongside a Claude Code session" />
-            </div>
-            <p class="shot-caption">The starter kit's README, opened alongside a Claude Code session: the /guide command surfaces the available setup and prototyping commands.</p>
-          </div>
-        </div>
-      </div>
-    </details>
-
-    <!-- Case B2: WINS DS Bot -->
-    <details class="case">
-      <summary>
-        <div class="case-heading">
-          <p class="case-tag">Self-initiated · Present</p>
-          <h3>Design System Search Bot</h3>
-          <p class="summary-line">A designer-facing bot that answers "why" questions about the design system straight from the live docs, and escalates to a human instead of guessing when nothing's documented.</p>
-          <div class="voice-swap">
-            <p class="caption" data-show="systematic">Nuxt 4 + Gemini · retrieval-first, no vector DB, escalates instead of hallucinating</p>
-            <p class="caption" data-show="personal">Built so "why does this guideline exist" stops being a message to me at 11pm.</p>
-          </div>
-        </div>
-        <span class="expand-icon" aria-hidden="true">+</span>
-      </summary>
-      <div class="case-body">
-        <h4>Role &amp; stack</h4>
-        <p>Creator &amp; maintainer: built and self-hosted the bot solo, from retrieval to the Gemini-backed Ask AI layer.</p>
-        <div class="stack-row">
-          <span class="chip">Nuxt 4</span><span class="chip">Vue 3</span><span class="chip">Gemini API</span><span class="chip">BM25 search</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span><span class="chip">Telegram Bot API</span>
-        </div>
-
-        <h4>The problem</h4>
-        <p>Designers had one way to ask "why" about a guideline or a component choice: message me directly, and wait. Precedent and rationale lived across guideline docs, component reference docs, and people's heads. Nothing searchable, and no way to tell a well-documented answer from someone's best guess.</p>
-
-        <h4>What I built</h4>
-        <ul>
-          <li>A self-hosted bot, on the web and on Telegram, that reads the DS guideline docs and component reference docs live at refresh time: nothing copied or re-hosted, so there's nothing to fall out of sync.</li>
-          <li>Two ways to ask: <strong>Search</strong>, keyword retrieval that always returns real matched documentation text, and <strong>Ask AI</strong>, which synthesizes an answer from those same retrieved docs via Gemini, sources cited, falling back to Search if the AI call fails.</li>
-          <li>Same governance discipline as the rest of the DS: if nothing's documented, it says so and escalates to a person instead of inventing an answer.</li>
-        </ul>
-
-        <h4>The architecture call</h4>
-        <p>The guideline and component docs come to under 100 files, small enough to stuff directly into the prompt with a cache breakpoint, so repeat questions don't re-pay for those tokens, rather than standing up a vector database and an embedding pipeline for retrieval. Search itself runs on plain keyword matching against that same in-memory corpus, no LLM call at all. The plan is to revisit real retrieval only if the corpus outgrows full-context stuffing, not before.</p>
-
-        <h4>The pivot</h4>
-        <p>The original plan was one endpoint that called an LLM to synthesize every answer. It shipped retrieval-only first instead (no LLM, no API key, nothing leaves the network) because whether an internal tool in a government context could call an external LLM API at all was still an open compliance question, owned by someone out of reach at the time. Retrieval-only needed neither answer, so it unblocked a working, demoable pilot immediately. Ask AI shipped later, once a key and a clear answer existed, as an addition rather than a rewrite.</p>
-
-        <h4>Where it stands</h4>
-        <p>In pilot with a small group of designers ahead of a wider rollout, gated behind a shared login. An admin dashboard tracks question volume by source (Search / Ask AI / Telegram), match rate, and 👍/👎 feedback, so whether it's actually answering things is a number, not a guess. One risk it doesn't hide: component reference docs are hand-maintained, not generated from source, so a stale doc could produce a confidently wrong answer without tripping the escalation path. Flagged as a watch-item, not solved preemptively.</p>
-
-        <div class="shot-grid">
-          <div class="shot-col">
-            <div class="shot-img">
-              <img loading="lazy" src="assets/ds-search-bot-main.png" alt="Home screen of the design system search bot, with a question field and Search or Ask AI buttons" />
-            </div>
-            <p class="shot-caption">Home screen: one question field, two ways to answer it. "Not sure? Check with Yimun or Maw" is right there, not buried.</p>
-          </div>
-          <div class="shot-col">
-            <div class="shot-img">
-              <img loading="lazy" src="assets/ds-search-bot-ask-ai.png" alt="Ask AI chat screen showing a synthesized answer with a cited guideline source" />
-            </div>
-            <p class="shot-caption">Ask AI: a synthesized answer citing the exact guideline doc it came from, with a follow-up field for digging further.</p>
-          </div>
-          <div class="shot-col">
-            <div class="shot-img">
-              <img loading="lazy" src="assets/ds-search-bot-guidelines.png" alt="A guideline document result showing the rationale and usage rules for a modal component" />
-            </div>
-            <p class="shot-caption">Search mode: the real guideline doc, matched and returned as-is, not paraphrased.</p>
-          </div>
-          <div class="shot-col">
-            <div class="shot-img">
-              <img loading="lazy" src="assets/ds-search-bot-component.png" alt="A component reference result showing props, types, and defaults for a modal component" />
-            </div>
-            <p class="shot-caption">Component reference docs surface the same way, right down to props and defaults.</p>
-          </div>
-        </div>
-      </div>
-    </details>
-
-    <!-- Case C: Triquesta risk platforms -->
-    <details class="case">
-      <summary>
-        <div class="case-heading">
-          <p class="case-tag">Twelve-year chapter · 2010 – 2022</p>
-          <h3>Risk Assessment Platforms · TERMS &amp; TERMS+</h3>
-          <p class="summary-line">Two platforms, one long lesson in building for people who assess financial risk for a living.</p>
-          <div class="voice-swap">
-            <p class="caption" data-show="systematic">Java, Struts, React.js, RESTful APIs · dashboards, forms, custom widgets</p>
-            <p class="caption" data-show="personal">This is where I learned a chart is only as good as the trader who has to trust it under pressure.</p>
-          </div>
-        </div>
-        <span class="expand-icon" aria-hidden="true">+</span>
-      </summary>
-      <div class="case-body">
-        <h4>TERMS+ (2018 – 2022)</h4>
-        <p>Frontend Engineer: rebuilt the platform's visual design and responsive layouts in React.js, HTML, and SCSS. Developed dashboards, forms, and custom widgets (inputs, timelines, charts) and integrated them with backend services through RESTful APIs. Delivered research-informed UI improvements that reduced workflow friction for banks and traders making time-sensitive decisions.</p>
-
-        <div class="stack-row">
-          <span class="chip">React.js</span><span class="chip">SCSS</span><span class="chip">HTML</span><span class="chip">Java</span><span class="chip">Struts</span><span class="chip">RESTful APIs</span>
-        </div>
-
-        <h4>TERMS (2010 – 2018)</h4>
-        <p>Software Engineer: built backend services in Java and Struts and frontend features in jQuery, JavaScript, and JSP for a risk assessment and regulatory reporting platform. Partnered directly with business analysts and end users to translate real requirements into system enhancements, improving reporting accuracy for banks.</p>
-
-        <div class="stack-row">
-          <span class="chip">jQuery</span><span class="chip">Javascript</span><span class="chip">JSP</span><span class="chip">Java</span><span class="chip">Struts</span>
-        </div>
-      </div>
-    </details>
-  </section>
-
-  <!-- ===================== SIDE PROJECTS ===================== -->
-  <section class="wrap" id="side-projects">
-    <div class="section-head">
-      <h2>Side projects</h2>
-      <p class="voice-swap">
-        <span data-show="systematic">Four apps, all live on Netlify and Vercel, none of them went through a stakeholder review.</span>
-        <span data-show="personal">This is the part of the site where the government design system has no jurisdiction.</span>
-      </p>
-    </div>
-
-    <!-- Petspective -->
-    <details class="case">
-      <summary>
-        <div class="case-heading">
-          <p class="case-tag"><span class="live-dot" aria-hidden="true"></span>Live · Solo build</p>
-          <h3>Petspective</h3>
-          <p class="summary-line">See through a pet's eyes, speak their language, or decode their behaviour.</p>
-          <div class="voice-swap">
-            <p class="caption" data-show="systematic">Simulated colour vision · text-to-speech pet translator</p>
-            <p class="caption" data-show="personal">The app that made me stare at my cat's eyes for way too long.</p>
-          </div>
-        </div>
-        <span class="expand-icon" aria-hidden="true">+</span>
-      </summary>
-      <div class="case-body">
-        <h4>What it does</h4>
-        <p>Cat Vision and Dog Vision run real-time camera filters modelled on actual pet biology, alongside a text-to-speech translator and a behaviour reference guide.</p>
-        <h4>Highlights</h4>
-        <ul>
-          <li>Cat Vision: dichromatic colour (no red cones, so reds read as grey-yellow), ~200° field of view against a human's ~180°, 20/100 visual acuity, and night vision roughly 6× better via the tapetum lucidum.</li>
-          <li>Dog Vision: the same live-camera approach, modelled on canine rather than feline biology.</li>
-          <li>Pet Translator: type a phrase, hear it played back in "cat" or "dog."</li>
-          <li>Behaviour Guide: a reference for reading real pet body language.</li>
-          <li>Age calculator: calculates the age of your pet in human years.</li>
-          <li>Vet checker: a checklist to see whether to send your pet to a vet.</li>
-        </ul>
-        <div class="stack-row">
-          <span class="chip">Cat Vision</span><span class="chip">Dog Vision</span><span class="chip">Pet Translator</span><span class="chip">Behaviour Guide</span>
-        </div>
-        <div class="shot-row">
-          <div class="shot-col phone">
-            <div class="shot-img"><img loading="lazy" src="assets/petspective.jpg" alt="Screenshot of Petspective app showing a cat's-eye view of a living room" /></div>
-          </div>
-          <div class="shot-col phone">
-            <div class="shot-img"><img loading="lazy" src="assets/petspective-catvision.jpg" alt="Screenshot of Petspective app's Cat Vision detail screen listing dichromatic colour, low acuity, wide field of view, and night vision" /></div>
-          </div>
-        </div>
-        <p class="visit-link"><a class="btn btn-ghost" href="https://petspective.netlify.app" target="_blank" rel="noopener">Visit Petspective ↗</a></p>
-      </div>
-    </details>
-
-    <!-- Loopie -->
-    <details class="case">
-      <summary>
-        <div class="case-heading">
-          <p class="case-tag"><span class="live-dot" aria-hidden="true"></span>Live · Solo build</p>
-          <h3>Loopie</h3>
-          <p class="summary-line">A recurring maintenance tracker for the things that don't check in on their own.</p>
-          <div class="voice-swap">
-            <p class="caption" data-show="systematic">Custom recurrence engine, status dashboard · icon-driven item library</p>
-            <p class="caption" data-show="personal">Built so I'd stop forgetting when the litter box was last washed.</p>
-          </div>
-        </div>
-        <span class="expand-icon" aria-hidden="true">+</span>
-      </summary>
-      <div class="case-body">
-        <h4>What it does</h4>
-        <p>Add an item, for a pet, a plant, an appliance, and Loopie tracks every recurring task across a household, surfacing what's overdue, due soon, or on track, so nothing quietly slips.</p>
-        <h4>Highlights</h4>
-        <ul>
-          <li>Recurrence presets from daily to yearly, plus a custom interval for anything odd.</li>
-          <li>An icon library for tagging what the item actually is - pet, plant, appliance, vehicle, and more.</li>
-          <li>Dashboard splits everything into Overdue, Due soon, and All good at a glance.</li>
-          <li>Built for a whole household's worth of items, not just one pet or one plant.</li>
-        </ul>
-        <div class="stack-row">
-          <span class="chip">Recurring reminders</span><span class="chip">Custom icons</span><span class="chip">Status dashboard</span><span class="chip">Multi-item tracking</span>
-        </div>
-        <div class="shot-row">
-          <div class="shot-col phone">
-            <div class="shot-img"><img loading="lazy" src="assets/loopie-dashboard.jpg" alt="Screenshot of Loopie app showing a dashboard of overdue, due soon, and on-track maintenance items" /></div>
-          </div>
-          <div class="shot-col phone">
-            <div class="shot-img"><img loading="lazy" src="assets/loopie-add.jpg" alt="Screenshot of Loopie app showing the add-an-item form with icon picker and recurrence options" /></div>
-          </div>
-        </div>
-        <p class="visit-link"><a class="btn btn-ghost" href="https://loopie-lyart.vercel.app/" target="_blank" rel="noopener">Visit Loopie ↗</a></p>
-      </div>
-    </details>
-
-    <!-- Han Zi Gong Fu -->
-    <details class="case">
-      <summary>
-        <div class="case-heading">
-          <p class="case-tag"><span class="live-dot" aria-hidden="true"></span>Live · Solo build</p>
-          <h3>汉字功夫 · Han Zi Gong Fu</h3>
-          <p class="summary-line">Chinese character learning reframed as a kung-fu fighting game.</p>
-          <div class="voice-swap">
-            <p class="caption" data-show="systematic">Spaced repetition disguised as a fighting game</p>
-            <p class="caption" data-show="personal">My attempt to make hanzi practice feel like less of a chore.</p>
-          </div>
-        </div>
-        <span class="expand-icon" aria-hidden="true">+</span>
-      </summary>
-      <div class="case-body">
-        <h4>What it does</h4>
-        <p>Daily battles against spirit characters, a boss fight each month, and belt progression turn rote character drilling into something closer to a game you want to come back to.</p>
-        <h4>Highlights</h4>
-        <ul>
-          <li>Practice pulled from the official MOE Primary 1 character list - 14 lessons, 256 words and counting.</li>
-          <li>Chapters are selectable, so practice can be narrowed to whatever's on this week's school test.</li>
-          <li>A parent dashboard tracks day streak, characters mastered, accuracy, and boss medals per Family Code.</li>
-          <li>A scroll of mastered characters, plus a "danger zone" to wipe progress and start over if needed.</li>
-        </ul>
-        <div class="stack-row">
-          <span class="chip">Daily battle</span><span class="chip">Boss battle</span><span class="chip">Belt ranks</span><span class="chip">Parent dashboard</span>
-        </div>
-        <div class="shot-row">
-          <div class="shot-col phone">
-            <div class="shot-img"><img loading="lazy" src="assets/hanzigongfu.jpg" alt="Screenshot of Han Zi Gong Fu app showing a daily battle against a spirit character" /></div>
-          </div>
-          <div class="shot-col phone">
-            <div class="shot-img"><img loading="lazy" src="assets/hanzigongfu-parentspage.jpg" alt="Screenshot of Han Zi Gong Fu app's parent dashboard showing day streak, mastered count, accuracy, boss medals, and selectable practice chapters" /></div>
-          </div>
-        </div>
-        <p class="visit-link"><a class="btn btn-ghost" href="https://hanzigongfu.vercel.app" target="_blank" rel="noopener">Visit Han Zi Gong Fu ↗</a></p>
-      </div>
-    </details>
-
-    <!-- Doughlist -->
-    <details class="case">
-      <summary>
-        <div class="case-heading">
-          <p class="case-tag"><span class="live-dot" aria-hidden="true"></span>Live · Solo build</p>
-          <h3>Doughlist</h3>
-          <p class="summary-line">A gamified chore tracker built for my own household.</p>
-          <div class="voice-swap">
-            <p class="caption" data-show="systematic">Household task tracker with a reward economy</p>
-            <p class="caption" data-show="personal">Built to bribe my own household into doing chores.</p>
-          </div>
-        </div>
-        <span class="expand-icon" aria-hidden="true">+</span>
-      </summary>
-      <div class="case-body">
-        <h4>What it does</h4>
-        <p>Daily tasks earn stars, a bonus star for going above and beyond, and a gentle deduction for the ones that slip. The household chore list ends up with actual stakes.</p>
-        <h4>Highlights</h4>
-        <ul>
-          <li>Task list is fully custom: add, remove, and drag-reorder items to match this household's real chores (from "no dilly dally" to "do homework with no tantrum").</li>
-          <li>Settings are gated behind a parent PIN, covering both configuration and reward redemption.</li>
-          <li>A choice of theme colours, so the app can be tuned to whoever's using it.</li>
-        </ul>
-        <div class="stack-row">
-          <span class="chip">Star rewards</span><span class="chip">Daily tasks</span><span class="chip">Custom task list</span><span class="chip">Parent PIN</span>
-        </div>
-        <div class="shot-row">
-          <div class="shot-col phone">
-            <div class="shot-img"><img loading="lazy" src="assets/doughlist.png" alt="Screenshot of Doughlist app showing a list of chores with star rewards" /></div>
-          </div>
-          <div class="shot-col phone">
-            <div class="shot-img"><img loading="lazy" src="assets/doughlist-settings.jpg" alt="Screenshot of Doughlist app's settings screen showing theme picker, parent PIN, and an editable, reorderable task list" /></div>
-          </div>
-        </div>
-        <p class="visit-link"><a class="btn btn-ghost" href="https://doughlist.netlify.app" target="_blank" rel="noopener">Visit Doughlist ↗</a></p>
-      </div>
-    </details>
-  </section>
-
-  <!-- ===================== TOKENS (skills + personal) ===================== -->
-  <section class="wrap" id="tokens">
-    <div class="section-head">
-      <h2>Tokens</h2>
-      <p>Everything below is a design system too. It just runs on skills instead of hex codes.</p>
-    </div>
-
-    <div class="token-panel">
-      <div class="token-group">
-        <p class="token-group-name">--group: frontend</p>
-        <ul class="token-list">
-          <li><span class="v">React.js</span></li>
-          <li><span class="v">Vue.js</span></li>
-          <li><span class="v">JavaScript</span></li>
-          <li><span class="v">jQuery</span></li>
-          <li><span class="v">HTML</span></li>
-          <li><span class="v">CSS / SCSS</span></li>
-          <li><span class="v">JSP</span></li>
-        </ul>
-      </div>
-      <div class="token-group">
-        <p class="token-group-name">--group: ui-and-design-systems</p>
-        <ul class="token-list">
-          <li><span class="v">Figma</span></li>
-          <li><span class="v">Storybook</span></li>
-          <li><span class="v">Reusable components</span></li>
-          <li><span class="v">Responsive layouts</span></li>
-          <li><span class="v">Accessibility compliance</span></li>
-          <li><span class="v">Design tokens</span></li>
-          <li><span class="v">Design system skills</span></li>
-        </ul>
-      </div>
-      <div class="token-group">
-        <p class="token-group-name">--group: devops-and-testing</p>
-        <ul class="token-list">
-          <li><span class="v">GitLab</span></li>
-          <li><span class="v">CI/CD pipelines</span></li>
-          <li><span class="v">Unit testing</span></li>
-        </ul>
-      </div>
-      <div class="token-group">
-        <p class="token-group-name">--group: backend-and-integration</p>
-        <ul class="token-list">
-          <li><span class="v">Java</span></li>
-          <li><span class="v">Struts</span></li>
-          <li><span class="v">RESTful APIs</span></li>
-        </ul>
-      </div>
-      <div class="token-group">
-        <p class="token-group-name">--group: collaboration-and-process</p>
-        <ul class="token-list">
-          <li><span class="v">Agile sprints</span></li>
-          <li><span class="v">Design sprints</span></li>
-          <li><span class="v">User research</span></li>
-          <li><span class="v">Cross-team support</span></li>
-        </ul>
-      </div>
-    </div>
-
-    <p class="bridge-line">/* the tokens below aren't in the design system, but they're just as load-bearing */</p>
-
-    <div class="token-panel personal-panel">
-      <div class="token-group">
-        <p class="token-group-name">--group: runs-on</p>
-        <ul class="token-list">
-          <li><span class="v">Food</span></li>
-          <li><span class="v">Travelling</span></li>
-          <li><span class="v">Home content</span></li>
-          <li><span class="v">Geek content</span></li>
-          <li><span class="v">Cat</span></li>
-        </ul>
-      </div>
-      <div class="token-group">
-        <p class="token-group-name">--group: currently-consuming</p>
-        <ul class="token-list">
-          <li><span class="v">Dramas</span></li>
-          <li><span class="v">Books</span></li>
-          <li><span class="v">Graphic novels</span></li>
-          <li><span class="v">Web comics</span></li>
-        </ul>
-      </div>
-      <div class="token-group">
-        <p class="token-group-name">--group: languages</p>
-        <ul class="token-list">
-          <li><span class="v">English · native</span></li>
-          <li><span class="v">Chinese · conversational</span></li>
-          <li><span class="v">Japanese · conversational</span></li>
-        </ul>
-      </div>
-      <div class="token-group">
-        <p class="token-group-name">--group: office-cat</p>
-        <ul class="token-list">
-          <li><span class="v">One. Non-negotiable.</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== EDUCATION / CERTS (compact) ===================== -->
-  <section class="wrap" id="education">
-    <div class="section-head">
-      <h2>Education &amp; certification</h2>
-    </div>
-    <ol class="changelog">
-      <li>
-        <span class="ver">edu</span>
-        <div>
-          <p class="role">Bachelor of Computing</p>
-          <p class="org">National University of Singapore · Aug 2003 – Aug 2006</p>
-        </div>
-      </li>
-      <li>
-        <span class="ver">cert</span>
-        <div>
-          <p class="role">Foundations of User Experience (UX) Design</p>
-          <p class="org">Google / Coursera · Aug 2022</p>
-        </div>
-      </li>
-      <li>
-        <span class="ver">cert</span>
-        <div>
-          <p class="role">Start the UX Design Process: Empathize, Define, and Ideate</p>
-          <p class="org">Google / Coursera · Aug 2022</p>
-        </div>
-      </li>
-    </ol>
-  </section>
-
-  <!-- ===================== CONTACT ===================== -->
-  <section class="wrap" id="contact">
-    <div class="contact-grid">
-      <p class="contact-lead">Building a design system, or just want to talk shop about component libraries and cats? Either works.</p>
-      <div class="contact-links">
-        <a href="assets/Resume.pdf" download>Download résumé ↓</a>
-        <a href="mailto:yuenyimun@gmail.com">yuenyimun@gmail.com</a>
-        <a href="https://www.linkedin.com/in/yuen-yimun/" target="_blank" rel="noopener">linkedin.com/in/yuen-yimun</a>
-        <span>Singapore</span>
-      </div>
-    </div>
-  </section>
+<div class="relative">
+<div class="glines w" aria-hidden="true" style="position: absolute; inset: 0; display: flex; justify-content: flex-end">
+<div style="width: 50%; height: 100%; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-right: 1px solid var(--line)">
+<div class="grid-line"></div>
+<div class="grid-line"></div>
+<div class="grid-line"></div>
+<div class="grid-line"></div>
+<div class="grid-line"></div>
+<div class="grid-line"></div></div></div>
+<div class="w hero" style="position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 56px; padding-bottom: 72px; row-gap: 56px">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 26px; padding-right: 24px">
+<h1 class="h1" style="font-size: 4.25rem; line-height: 1.05; letter-spacing: -0.02em; font-weight: 600">I design the system, build it, then teach AI to use it.</h1>
+<p style="font-size: 1.25rem; color: var(--mut); max-width: 480px">UX engineer and design system <span class="nowrap">co-lead</span> in Singapore. By day I keep a government design system from falling apart. By night, I teach an app to translate my cat.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px"><a class="button-primary" href="#toolkit">See the toolkit</a><a href="assets/Resume.pdf" style="font-size: 1.125rem; font-weight: 500; padding: 12px 0">Download résumé</a></div>
+</div>
+<div class="relative">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line)"><a class="cell sticker-tile" href="#kb"><img class="stk" src="assets/stickers/kb.svg" alt="" width="120" height="120" style="--size: 164px; --turn: -3deg"><span class="sticker-name">UX-KB <span class="sticker-role">Know</span></span></a><a class="cell sticker-tile" href="#harness"><img class="stk" src="assets/stickers/harness.svg" alt="" width="120" height="120" style="--size: 164px; --turn: 3deg"><span class="sticker-name">Design Harness <span class="sticker-role">Make</span></span></a><a class="cell sticker-tile" href="#postbox"><img class="stk" src="assets/stickers/postbox.svg" alt="" width="120" height="120" style="--size: 164px; --turn: 2deg"><span class="sticker-name">Postbox <span class="sticker-role">Test</span></span></a><a class="cell sticker-tile" href="#ds"><img class="stk" src="assets/stickers/ds.svg" alt="" width="120" height="120" style="--size: 164px; --turn: -2deg"><span class="sticker-name">Design System <span class="sticker-role">Built on</span></span></a></div>
+<div class="catpos" style="position: absolute; left: -54px; top: 206px"><img class="stk" src="assets/stickers/cat.svg" alt="" width="120" height="120" style="--size: 112px; --turn: -12deg"></div>
+<div class="doughpos" style="position: absolute; right: -34px; top: -42px"><img class="stk" src="assets/stickers/dough.svg" alt="" width="120" height="120" style="--size: 100px; --turn: 10deg"></div></div>
+</div></div>
+<div class="w">
+<div class="four facts case-facts">
+<div class="rule">
+<div class="stat">2006</div>
+<div class="stat-label">designing and coding since</div></div>
+<div class="rule">
+<div class="stat">4</div>
+<div class="stat-label">job titles, from UI designer to UX engineer</div></div>
+<div class="rule">
+<div class="stat">11</div>
+<div class="stat-label">product teams on the design system I <span class="nowrap">co-lead</span></div></div>
+<div class="rule">
+<div class="stat">1</div>
+<div class="stat-label">cat. <span class="nowrap">Non-negotiable.</span></div></div></div></div>
+<section id="toolkit" class="w sec section" aria-labelledby="toolkit-h">
+<div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 76px">
+<h2 class="h2" id="toolkit-h">Know, make, test, repeat</h2>
+<p class="lede-narrow">Four projects that turned into one way of working, from a designer’s first question to a tested design.</p></div>
+<div class="three" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 72px 24px">
+<article id="kb" class="lift stack-20">
+<div class="relative">
+<div class="gp" style="background-color: var(--pnk); height: 316px; padding: 64px 24px 24px; display: flex; flex-direction: column; justify-content: center; gap: 14px; font-size: 1rem; line-height: 1.4">
+<div style="align-self: flex-end; background: #1d2236; color: #ffffff; border-radius: 14px 14px 4px 14px; padding: 10px 16px; font-weight: 500">When do I use a modal?</div>
+<div style="background: #ffffff; color: #1d2236; border: 2.6px solid #1d2236; border-radius: 14px; box-shadow: 0 6px 0 #1d2236; padding: 16px 18px">
+<div>To confirm an action, or to focus on one thing without leaving the page.</div>
+<div style="display: inline-block; margin-top: 12px; padding: 4px 12px; border-radius: 99px; background: #f6b9cc; font-size: 0.9375rem; font-weight: 500">Source: Modal guideline</div></div></div>
+<div class="card-sticker"><img class="stk" src="assets/stickers/kb.svg" alt="" width="120" height="120" style="--size: 92px; --turn: -6deg"></div></div>
+<div class="card-text">
+<h3 class="h3-card">Know: UX-KB</h3>
+<p class="muted-fill">The team’s guidelines and decisions in one place. Ask a question and get an answer with its source, or a plain “not found”. The Search Bot opens the same idea up on the web and Telegram.</p>
+<p class="medium">Cited answers, never guesses</p><a class="text-link" href="ux-kb.html" aria-label="Read the case study: UX-KB">Read the case study</a></div></article>
+<article id="harness" class="lift stack-20">
+<div class="relative">
+<div class="gp" style="background-color: var(--yel); height: 316px; padding: 64px 24px 24px; display: flex; flex-direction: column; justify-content: center; gap: 14px; font-size: 1rem; line-height: 1.4">
+<div style="background: #ffffff; color: #1d2236; border: 2.6px solid #1d2236; border-radius: 14px; box-shadow: 0 6px 0 #1d2236; padding: 8px 18px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid #dfe2e6"><svg class="tick" aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#b3dfe0" stroke="#1d2236" stroke-width="1.6"></circle><path d="M6 10.5 L9 13.2 L14 7.4" fill="none" stroke="#1d2236" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="medium">Intent is clear</span></div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid #dfe2e6"><svg class="tick" aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#b3dfe0" stroke="#1d2236" stroke-width="1.6"></circle><path d="M6 10.5 L9 13.2 L14 7.4" fill="none" stroke="#1d2236" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="medium">Plan approved</span></div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid #dfe2e6"><svg class="tick" aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#b3dfe0" stroke="#1d2236" stroke-width="1.6"></circle><path d="M6 10.5 L9 13.2 L14 7.4" fill="none" stroke="#1d2236" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="medium">Prototype built</span></div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 9px 0"><svg class="tick" aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#b3dfe0" stroke="#1d2236" stroke-width="1.6"></circle><path d="M6 10.5 L9 13.2 L14 7.4" fill="none" stroke="#1d2236" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="medium">61 rules checked</span></div></div></div>
+<div class="card-sticker"><img class="stk" src="assets/stickers/harness.svg" alt="" width="120" height="120" style="--size: 92px; --turn: 5deg"></div></div>
+<div class="card-text">
+<h3 class="h3-card">Make: Design Harness</h3>
+<p class="muted-fill">Turns a brief into a working prototype made from real design system components. A full prototype gets its plan approved before anything is built, and a compliance check after.</p>
+<p class="medium">38 skills and 61 rules, so what ships is what got designed</p><a class="text-link" href="design-harness.html" aria-label="Read the case study: Design Harness">Read the case study</a></div></article>
+<article id="postbox" class="lift stack-20">
+<div class="relative">
+<div class="gp" style="background-color: var(--teal); height: 316px; padding: 64px 24px 24px; display: flex; flex-direction: column; justify-content: center; gap: 14px; font-size: 1rem; line-height: 1.4">
+<div style="background: #ffffff; color: #1d2236; border: 2.6px solid #1d2236; border-radius: 14px; box-shadow: 0 6px 0 #1d2236; padding: 16px 18px; display: flex; flex-direction: column; gap: 13px">
+<div class="strong">Sample study</div>
+<div style="display: flex; flex-direction: column; gap: 5px">
+<div style="display: flex; justify-content: space-between; gap: 8px"><span>Finished the task</span><span class="strong">9 of 12</span></div>
+<div style="height: 12px; border: 2px solid #1d2236; border-radius: 99px; overflow: hidden">
+<div style="width: 75%; height: 100%; background: #ff7468"></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 5px">
+<div style="display: flex; justify-content: space-between; gap: 8px"><span>Took the direct route</span><span class="strong">6 of 12</span></div>
+<div style="height: 12px; border: 2px solid #1d2236; border-radius: 99px; overflow: hidden">
+<div style="width: 50%; height: 100%; background: #ff7468"></div></div></div>
+<div style="background: #b3dfe0; border-radius: 8px; padding: 8px 12px">“I wasn’t sure it had saved.”</div></div></div>
+<div class="card-sticker"><img class="stk" src="assets/stickers/postbox.svg" alt="" width="120" height="120" style="--size: 92px; --turn: -4deg"></div></div>
+<div class="card-text">
+<h3 class="h3-card">Test: Postbox</h3>
+<p class="muted-fill">Runs usability tests on the prototype itself, with no code to write. Share one link, then read what people did and said, like postcards from your users.</p>
+<p class="medium">In alpha with our own designers</p><a class="text-link" href="postbox.html" aria-label="Read the case study: Postbox">Read the case study</a></div></article>
+</div>
+<article id="ds" class="found lift" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 72px">
+<div class="gp" aria-hidden="true" style="background-color: var(--lil); min-height: 330px; padding: 40px 32px; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; align-items: center; gap: 22px; font-size: 1rem">
+<span style="border: 2.6px solid #1d2236; background: #ffffff; color: #1d2236; background: #ff7468; border-radius: 99px; padding: 12px 26px; font-weight: 600; box-shadow: 0 5px 0 #1d2236">Button</span>
+<span style="border: 2.6px solid #1d2236; background: #ffffff; color: #1d2236; border-radius: 99px; width: 74px; height: 42px; display: flex; justify-content: flex-end; padding: 3px; background: #b3dfe0"><span style="border: 2.6px solid #1d2236; background: #ffffff; color: #1d2236; width: 31px; height: 31px; border-radius: 50%"></span></span>
+<span style="border: 2.6px solid #1d2236; background: #ffffff; color: #1d2236; border-radius: 99px; padding: 8px 18px; background: #f9dc68; font-weight: 500">Status tag</span>
+<span style="border: 2.6px solid #1d2236; background: #ffffff; color: #1d2236; border-radius: 10px; padding: 12px 16px; width: 250px; display: flex; justify-content: space-between">Choose an option <span>▾</span></span>
+<span style="border: 2.6px solid #1d2236; background: #ffffff; color: #1d2236; border-radius: 8px; width: 40px; height: 40px; display: grid; place-items: center; background: #f6b9cc; font-weight: 600">✓</span>
+<span style="border: 2.6px solid #1d2236; background: #ffffff; color: #1d2236; border-radius: 10px; padding: 14px 18px; box-shadow: 0 5px 0 #1d2236; font-weight: 500">Three saved changes</span></div>
+<div style="position: relative; background: var(--sf); padding: 44px 40px 34px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px">
+<div style="position: absolute; right: 22px; top: -38px"><img class="stk" src="assets/stickers/ds.svg" alt="" width="120" height="120" style="--size: 104px; --turn: 6deg"></div>
+<h3 style="font-size: 1.75rem; line-height: 1.15; font-weight: 600; padding-right: 90px">Built on: Government Design System</h3>
+<p class="muted">The foundation under all three. I co-lead the shared system behind a five-track government platform, used by 11 product teams. Accessibility is checked against WCAG 2.1 AA on every build, and not just written down.</p>
+<p class="medium">The part of my job where I get to say “no, we already built a component for that.”</p><a class="text-link" href="design-system.html" aria-label="Read the case study: Government Design System">Read the case study</a></div></article>
+</section>
+<section id="side" class="w sec section" aria-labelledby="side-h">
+<div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 76px">
+<h2 class="h2" id="side-h">Side projects</h2>
+<p class="lede-narrow">Four live apps. None of them went through a stakeholder review.</p></div>
+<div class="four shots" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 24px">
+<article class="lift stack-18">
+<div class="relative">
+<div class="app-shot"><img src="assets/petspective.jpg" loading="lazy" alt="Petspective home screen with Cat Vision, Dog Vision and Pet Translator" style="display: block; width: 100%; margin-top: -27.6%"></div>
+<div class="app-sticker"><img class="stk" src="assets/stickers/cat.svg" alt="" width="120" height="120" style="--size: 92px; --turn: -8deg"></div></div>
+<div class="app-text">
+<h3 class="h3-app">Petspective</h3>
+<p>See through a pet’s eyes, or speak their language.</p>
+<p class="muted-fill">The app that made me stare at my cat’s eyes for way too long.</p><a class="text-link" href="https://petspective.netlify.app">Visit Petspective</a></div></article>
+<article class="lift stack-18">
+<div class="relative">
+<div class="app-shot"><img src="assets/loopie-dashboard.jpg" loading="lazy" alt="Loopie dashboard listing household tasks that are due soon" style="display: block; width: 100%; margin-top: -16.2%"></div>
+<div class="app-sticker"><img class="stk" src="assets/stickers/loopie.svg" alt="" width="120" height="120" style="--size: 92px; --turn: 6deg"></div></div>
+<div class="app-text">
+<h3 class="h3-app">Loopie</h3>
+<p>Tracks the chores that keep coming back.</p>
+<p class="muted-fill">Built so I’d stop forgetting when the litter box was last washed.</p><a class="text-link" href="https://loopie-lyart.vercel.app/">Visit Loopie</a></div></article>
+<article class="lift stack-18">
+<div class="relative">
+<div class="app-shot"><img src="assets/hanzigongfu-map.webp" loading="lazy" alt="Han Zi Gong Fu world map, with a kung fu hero standing on the Home island and Bamboo Forest ahead" style="display: block; width: 100%; height: 101%; margin-top: -1%; object-fit: cover; object-position: 3% 50%"></div>
+<div class="app-sticker"><img class="stk" src="assets/stickers/hanzi.svg" alt="" width="120" height="120" style="--size: 92px; --turn: -5deg"></div></div>
+<div class="app-text">
+<h3 class="h3-app">Han Zi Gong Fu</h3>
+<p>Chinese characters as a kung fu fighting game.</p>
+<p class="muted-fill">My attempt to make hanzi practice feel like less of a chore.</p><a class="text-link" href="https://hanzigongfu.vercel.app">Visit Han Zi Gong Fu</a></div></article>
+<article class="lift stack-18">
+<div class="relative">
+<div class="app-shot"><img src="assets/doughlist.png" loading="lazy" alt="Doughlist board showing 14 stars saved and a list of daily tasks" style="display: block; width: 100%; margin-top: -50.5%"></div>
+<div class="app-sticker"><img class="stk" src="assets/stickers/dough.svg" alt="" width="120" height="120" style="--size: 92px; --turn: 7deg"></div></div>
+<div class="app-text">
+<h3 class="h3-app">Doughlist</h3>
+<p>Daily tasks earn stars, and stars buy rewards.</p>
+<p class="muted-fill">Built to bribe my own household into doing chores.</p><a class="text-link" href="https://doughlist.netlify.app">Visit Doughlist</a></div></article>
+</div></section>
+<section id="about" class="w sec section" aria-labelledby="about-h">
+<div class="about">
+<div class="about-text">
+<h2 class="h2" id="about-h">The human</h2>
+<p>I started as a UI designer in 2006, then spent years as a software and frontend engineer. Now I’m a UX engineer, which means I’ve been on both sides of the handoff and have complained about each.</p>
+<p>I care about getting things done, and I’d rather do it together. Good teams solve problems for each other. The end goal is always the same: ship something real people will use, and make sure it’s useful to them.</p>
+<p>After work I make small apps for my household, including one that tries to translate Pika.</p></div>
+<div class="snapshots">
+<figure class="polaroid"><img src="assets/yimun.webp" width="480" height="480" loading="lazy" alt="Black and white portrait of Yimun Yuen, with long dark hair and a black turtleneck">
+<figcaption>Yimun. Does all the typing.</figcaption></figure>
+<figure class="polaroid"><img src="assets/pika.webp" width="480" height="480" loading="lazy" alt="Pika, a golden cat with green eyes, wearing a navy bow tie with a bell under a Christmas tree">
+<figcaption>Pika. Reviews everything, approves nothing.</figcaption></figure></div></div></section>
+<section id="changelog" class="w sec section" aria-labelledby="changelog-h">
+<div class="section-head">
+<h2 class="h2" id="changelog-h">Changelog</h2>
+<p class="lede-narrow">Four releases. Every version added a new discipline without dropping the last one.</p></div>
+<ol class="plain-list">
+<li class="rel" style="display: grid; grid-template-columns: 180px minmax(0, 1fr) minmax(0, 1fr); gap: 24px; border-top: 2px solid var(--ink); padding: 26px 0"><span class="stat">v4.0</span>
+<div>
+<h3 class="h3">UX Engineer, Design System Co-Lead</h3>
+<div class="muted">Cognizant, for the Ministry of Manpower<br>Dec 2022 – Present</div></div>
+<p>Co-leading the design system behind a five-track government agency platform, spanning 11 product teams.</p></li>
+<li class="rel release"><span class="stat">v3.0</span>
+<div>
+<h3 class="h3">Frontend Engineer</h3>
+<div class="muted">Triquesta Pte Ltd<br>Jan 2018 – Nov 2022</div></div>
+<p>Rebuilt the visual and interaction layer in React.js for TERMS+, for banks and traders assessing financial risk.</p></li>
+<li class="rel release"><span class="stat">v2.0</span>
+<div>
+<h3 class="h3">Software Engineer</h3>
+<div class="muted">Triquesta Pte Ltd<br>Sep 2010 – Dec 2018</div></div>
+<p>Built backend services and frontend features in Java, Struts and JSP for TERMS, a risk assessment and regulatory reporting platform.</p></li>
+<li class="rel release"><span class="stat">v1.0</span>
+<div>
+<h3 class="h3">UI Designer</h3>
+<div class="muted">Triquesta Pte Ltd<br>Sep 2006 – Feb 2009</div></div>
+<p>Shaped the interface for a bank product-risk system from a blank canvas, and built its first reusable UI widgets.</p></li></ol>
+<p style="border-top: 1px solid var(--line); padding-top: 22px; color: var(--mut)">Dependencies: Bachelor of Computing, National University of Singapore, 2006. Google UX Design certificates, 2022.</p></section>
+<section id="tokens" class="w sec section" aria-labelledby="tokens-h">
+<div class="section-head">
+<h2 class="h2" id="tokens-h">Tokens</h2>
+<p class="lede-narrow">Also a design system. It just runs on skills instead of hex codes.</p></div>
+<dl class="four" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 24px; background: var(--sf); padding: 36px 32px">
+<div>
+<dt class="token-name">--frontend</dt>
+<dd class="token-value">Vue.js<br>React.js<br>JavaScript<br>HTML<br>CSS / SCSS</dd></div>
+<div>
+<dt class="token-name">--design-systems</dt>
+<dd class="token-value">Figma<br>Storybook<br>Design tokens<br>Design system skills<br>Accessibility</dd></div>
+<div>
+<dt class="token-name">--shipping</dt>
+<dd class="token-value">GitLab CI/CD<br>Unit testing<br>RESTful APIs<br>Java</dd></div>
+<div>
+<dt class="token-name">--process</dt>
+<dd class="token-value">Design sprints<br>User research<br>Agile sprints<br>Cross-team support</dd></div>
+<div>
+<dt class="token-name">--languages</dt>
+<dd class="token-value">English<br>Chinese<br>Japanese</dd></div>
+<div>
+<dt class="token-name">--runs-on</dt>
+<dd class="token-value">Food<br>Travelling<br>Geek content</dd></div>
+<div>
+<dt class="token-name">--currently-consuming</dt>
+<dd class="token-value">Dramas<br>Books<br>Graphic novels<br>Web comics</dd></div>
+<div>
+<dt class="token-name">--office-cat</dt>
+<dd class="token-value">Still non-negotiable.</dd></div></dl></section>
+<section id="contact" class="band contact" aria-labelledby="contact-h">
+<div class="w contact-inner">
+<div class="contact-text">
+<h2 class="h2" id="contact-h">Want to talk shop about component libraries, or cats?</h2>
+<p class="large">Either works. I’m in Singapore.</p>
+<div class="contact-links"><a class="button-dark" href="mailto:yuenyimun@gmail.com">yuenyimun@gmail.com</a><a class="band-link" href="https://www.linkedin.com/in/yuen-yimun/">LinkedIn</a><a class="band-link" href="assets/Resume.pdf">Résumé</a></div></div>
+<div class="flex" aria-hidden="true"><img class="stk" src="assets/stickers/postbox.svg" alt="" width="120" height="120" style="--size: 170px; --turn: -7deg; --sh: #1d2236">
+<div class="contact-cat"><img class="stk" src="assets/stickers/cat.svg" alt="" width="120" height="120" style="--size: 140px; --turn: 9deg; --sh: #1d2236"></div></div></div></section>
+<footer class="w site-footer">Yimun Yuen, UX Engineer and Design System Co-Lead</footer>
 </main>
-
-<footer class="wrap">
-  <span>Yuen Yimun · UX Engineer &amp; Design System Co-Lead</span>
-  <span>Site v1.2 · last shipped 21 Sep 2026</span>
-</footer>
-
-<script>
-  (function(){
-    var checkbox = document.getElementById('voiceSwitch');
-    var root = document.documentElement;
-    checkbox.addEventListener('change', function(){
-      root.setAttribute('data-voice', checkbox.checked ? 'personal' : 'systematic');
-    });
-  })();
-
-  (function(){
-    var checkbox = document.getElementById('themeSwitch');
-    var root = document.documentElement;
-    checkbox.checked = root.getAttribute('data-theme') === 'dark';
-    checkbox.addEventListener('change', function(){
-      var theme = checkbox.checked ? 'dark' : 'light';
-      root.setAttribute('data-theme', theme);
-      try{ localStorage.setItem('theme', theme); }catch(e){}
-    });
-  })();
-</script>
+</div>
 </body>
 </html>

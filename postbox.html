@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  // Set the theme before the first paint, so dark mode doesn't flash white.
+  (function(){
+    var t; try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<title>Postbox · Yimun Yuen</title>
+<meta name="description" content="Postbox lets designers run usability tests on their own prototypes, without writing code.">
+<link rel="canonical" href="https://yuenyimun.netlify.app/postbox.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yuenyimun.netlify.app/postbox.html">
+<meta property="og:title" content="Postbox · Yimun Yuen">
+<meta property="og:description" content="Postbox lets designers run usability tests on their own prototypes, without writing code.">
+<meta property="og:image" content="https://yuenyimun.netlify.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="I design the system, build it, then teach AI to use it. Yimun Yuen, UX Engineer and Design System Co-Lead.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body data-page="postbox">
+
+<div class="page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="w header-bar">
+<a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="36" height="36">Yimun Yuen</a>
+<nav id="site-nav" class="links site-nav" aria-label="Main"><a class="nav-link" href="index.html#toolkit">Work</a><a class="nav-link" href="index.html#side">Side projects</a><a class="nav-link" href="index.html#about">About</a><a class="nav-link" href="index.html#changelog">Experience</a><a class="nav-link" href="index.html#tokens">Skills</a><a class="nav-link" href="#contact">Contact</a></nav>
+<div class="btns header-buttons">
+<button class="button-quiet" type="button" data-theme-toggle>Dark mode</button>
+<button type="button" class="menu button-quiet" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>Menu</button></div>
+</div></header>
+<main id="main">
+<div class="w case-top"><a class="back-link" href="index.html#toolkit">Back to the toolkit</a>
+<div class="hero case-hero">
+<div class="stack-24">
+<p class="label">Postbox</p>
+<h1 class="h1 h1-case">Postcards from your users</h1>
+<p class="intro">Postbox lets designers run usability tests on their own prototypes, without writing code. Write a research plan, share one link, and read what comes back.</p></div>
+<div class="gp herostk" style="background-color: var(--teal); height: 400px; display: grid; place-items: center"><img class="stk" src="assets/stickers/postbox.svg" alt="" width="120" height="120" style="--size: 290px; --turn: -5deg"></div></div>
+<dl class="four meta case-facts">
+<div class="rule">
+<dt class="muted">Role</dt>
+<dd class="fact-value">Creator and maintainer, solo</dd></div>
+<div class="rule">
+<dt class="muted">Status</dt>
+<dd class="fact-value">In alpha with our own designers</dd></div>
+<div class="rule">
+<dt class="muted">Built with</dt>
+<dd class="fact-value">Nuxt, Vue, Claude Code skills</dd></div>
+<div class="rule">
+<dt class="muted">In the toolkit</dt>
+<dd class="fact-value">Test</dd></div></dl></div>
+<section id="stops" class="w sec section" aria-labelledby="stops-h">
+<div class="section-head">
+<h2 class="h2" id="stops-h">Three stops, one link</h2>
+<p class="lede">The Design Harness gives designers a prototype that really works. Postbox puts it in front of the people who’ll use it.</p></div>
+<ol class="three" style="list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px">
+<li class="stack-16">
+<div class="gp pad" style="background-color: var(--lil); height: 280px; padding: 26px; display: flex; flex-direction: column; justify-content: center">
+<div style="border: 2.6px solid #1d2236; background: #ffffff; color: #1d2236; border-radius: 14px; box-shadow: 0 6px 0 #1d2236; padding: 16px 18px; font-size: 1rem">
+<div style="font-weight: 600; margin-bottom: 8px">Research plan</div>
+<div style="border-top: 1px solid #dfe2e6; padding: 8px 0">Task 1. Book a check-up</div>
+<div style="border-top: 1px solid #dfe2e6; padding: 8px 0">Q1. How sure are you it worked?</div>
+<div style="border-top: 1px solid #dfe2e6; padding: 8px 0 0; text-decoration: line-through">Q2. Favourite colour</div></div></div>
+<h3 class="h3-large">1. Plan</h3>
+<p class="muted">Start from the research plan you’d write anyway. Claude Code turns it into tasks and questions, and leaves out what you crossed out.</p></li>
+<li class="stack-16">
+<div class="gp pad" style="background-color: var(--yel); height: 280px; padding: 26px; display: flex; flex-direction: column; justify-content: center">
+<div style="border: 2.6px solid #1d2236; background: #ffffff; color: #1d2236; border-radius: 14px; box-shadow: 0 6px 0 #1d2236; padding: 16px 18px; font-size: 1rem; display: flex; flex-direction: column; gap: 12px">
+<div class="strong">One link for everyone</div>
+<div style="border: 2px solid #1d2236; border-radius: 8px; padding: 9px 12px">postbox/take/check-up</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><span style="border-radius: 99px; background: #b3dfe0; padding: 3px 12px; font-weight: 500">K7QP</span><span style="border-radius: 99px; background: #f9dc68; padding: 3px 12px; font-weight: 500">M2XD</span><span style="border-radius: 99px; background: #f6b9cc; padding: 3px 12px; font-weight: 500">R9TW</span></div></div></div>
+<h3 class="h3-large">2. Send</h3>
+<p class="muted">Everyone gets the same link. Each person gets a random code when they open it, which keeps their answers together.</p></li>
+<li class="stack-16">
+<div class="gp pad" style="background-color: var(--pnk); height: 280px; padding: 26px; display: flex; flex-direction: column; justify-content: center">
+<div style="border: 2.6px solid #1d2236; background: #ffffff; color: #1d2236; border-radius: 14px; box-shadow: 0 6px 0 #1d2236; padding: 18px; font-size: 1rem; display: grid; grid-template-columns: minmax(0, 1fr) 54px; gap: 14px; transform: rotate(-2deg)">
+<div>
+<div>“I pressed Continue, then waited for something to happen.”</div>
+<div style="margin-top: 10px; font-weight: 600">From K7QP</div></div><svg aria-hidden="true" viewBox="0 0 54 64" style="width: 54px; height: 64px"><rect x="2" y="2" width="50" height="60" fill="#ddd3ee" stroke="#1d2236" stroke-width="2.6" stroke-dasharray="5 3"></rect><path d="M27 18 L31 28 L42 28 L33 35 L36 46 L27 39 L18 46 L21 35 L12 28 L23 28 Z" fill="#ff7468" stroke="#1d2236" stroke-width="2.2" stroke-linejoin="round"></path></svg></div></div>
+<h3 class="h3-large">3. Read</h3>
+<p class="muted">Start with the automatic summary, go through each answer, and star the ones worth showing the team.</p></li></ol></section>
+<section id="demo" class="w sec section" aria-labelledby="demo-h">
+<div class="section-head">
+<h2 class="h2" id="demo-h">Ask while it’s fresh</h2>
+<p class="lede">A question can pop up at the moment it’s about, before the memory fades. Try it: press Continue and see where your answer lands. It’s all sample data.</p></div>
+<div class="two" style="display: grid; gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px">
+<div class="stack-14">
+<h3 class="label">You, the participant</h3>
+<div class="gp pad demo" style="background-color: var(--teal); padding: 32px; flex: 1; min-height: 566px; display: flex; flex-direction: column;  gap: 16px; font-size: 1rem">
+<div style="background: #1d2236; color: #ffffff; border-radius: 14px; padding: 14px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px"><span class="strong">Task: book a check-up for Mochi the cat</span><span data-text="timer">Clock running</span></div>
+<div style="border: 2.6px solid #1d2236; background: #ffffff; color: #1d2236; border-radius: 14px; box-shadow: 0 6px 0 #1d2236; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-weight: 600; font-size: 1.25rem">Book a vet visit</div>
+<div>
+<div style="font-weight: 600; margin-bottom: 4px">Pet</div>
+<div style="border: 2px solid #1d2236; border-radius: 8px; padding: 8px 12px">Mochi</div></div>
+<div>
+<div style="font-weight: 600; margin-bottom: 4px">Day</div>
+<div style="border: 2px solid #1d2236; border-radius: 8px; padding: 8px 12px">Tuesday, 10 am</div></div>
+<div>
+<button type="button" class="" data-class="s0" data-set='{"step": 1}' style="min-height: 46px; padding: 0 20px; border: 2.6px solid #1d2236; border-radius: 999px; font: 600 1rem Outfit, sans-serif; color: #1d2236; cursor: pointer; background: #ff7468">Continue</button><span class="hide strong" data-class="notS0">Booked for Tuesday.</span></div></div>
+<div class="hide" data-class="s1" style="border: 2.6px solid #1d2236; background: #ffffff; color: #1d2236; border-radius: 14px; box-shadow: 0 6px 0 #1d2236; padding: 18px 20px; background: #f9dc68">
+<div style="font-weight: 600; margin-bottom: 12px">Quick question: how sure are you that it worked?</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button class="demo-button" type="button" data-set='{"step": 2, "answer": "sure"}'>Sure</button>
+<button class="demo-button" type="button" data-set='{"step": 2, "answer": "unsure"}'>Not so sure</button></div></div>
+<div class="hide" data-class="s2">
+<button class="demo-button" type="button" data-set='{"step": 0}'>Start again</button></div></div></div>
+<div class="stack-14">
+<h3 class="label">Meanwhile, in Postbox</h3>
+<div class="gp pad demo" style="background-color: var(--lil); padding: 32px; flex: 1; min-height: 566px; display: flex; flex-direction: column; justify-content: center; gap: 16px; font-size: 1rem">
+<div style="border: 2.6px solid #1d2236; background: #ffffff; color: #1d2236; border-radius: 14px; box-shadow: 0 6px 0 #1d2236; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px"><span style="font-weight: 600; font-size: 1.25rem">How sure are you that it worked?</span><span data-text="total">11 answers</span></div>
+<div>
+<div style="display: flex; justify-content: space-between; gap: 8px; margin-bottom: 5px"><span>Sure</span><span class="strong" data-text="sureN">8</span></div>
+<div style="height: 14px; border: 2px solid #1d2236; border-radius: 99px; overflow: hidden">
+<div class="bar w73" data-class="sureBar"></div></div></div>
+<div>
+<div style="display: flex; justify-content: space-between; gap: 8px; margin-bottom: 5px"><span>Not so sure</span><span class="strong" data-text="unN">3</span></div>
+<div style="height: 14px; border: 2px solid #1d2236; border-radius: 99px; overflow: hidden">
+<div class="bar w27" data-class="unBar"></div></div></div></div>
+<div class="pc" data-class="cardCls" style="border: 2.6px solid #1d2236; background: #ffffff; color: #1d2236; border-radius: 14px; box-shadow: 0 6px 0 #1d2236; margin-top: 10px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 1fr) 54px; gap: 16px; align-items: center; min-height: 104px">
+<p aria-live="polite" data-text="note" style="font-size: 1.125rem; font-weight: 500">Waiting for your postcard.</p><svg aria-hidden="true" viewBox="0 0 54 64" style="width: 54px; height: 64px"><rect x="2" y="2" width="50" height="60" fill="#ddd3ee" stroke="#1d2236" stroke-width="2.6" stroke-dasharray="5 3"></rect><path d="M27 18 L31 28 L42 28 L33 35 L36 46 L27 39 L18 46 L21 35 L12 28 L23 28 Z" fill="#ff7468" stroke="#1d2236" stroke-width="2.2" stroke-linejoin="round"></path></svg></div></div></div></div></section>
+<section id="issues" class="w sec section" aria-labelledby="issues-h">
+<div class="section-head">
+<h2 class="h2" id="issues-h">It would rather ask than guess</h2>
+<p class="lede">Research plans have loose ends. When Claude Code finds one, it doesn’t invent an answer. It writes the problem down for the designer to settle.</p></div>
+<div class="two" style="display: grid; gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 48px; align-items: center">
+<div class="gp pad" style="background-color: var(--yel); padding: 36px">
+<div style="border: 2.6px solid #1d2236; background: #ffffff; color: #1d2236; border-radius: 14px; box-shadow: 0 6px 0 #1d2236; padding: 24px; font-size: 1rem">
+<div style="font-weight: 600; font-size: 1.25rem; margin-bottom: 6px">Issues: vet booking study</div>
+<div class="issue-row"><span aria-hidden="true" style="width: 16px; height: 16px; margin-top: 4px; border-radius: 50%; border: 2px solid #1d2236; background: #ff7468"></span>
+<div>
+<div class="strong">Needs your decision</div>
+<div>Q7 says “skip to Q12”, but Q12 is crossed out. Where should people go? I’ve left no jump for now.</div></div></div>
+<div class="issue-row"><span aria-hidden="true" style="width: 16px; height: 16px; margin-top: 4px; border-radius: 50%; border: 2px solid #1d2236; background: #f9dc68"></span>
+<div>
+<div class="strong">Missing</div>
+<div>The image for Q4, “calendar view”.</div></div></div>
+<div class="issue-row"><span aria-hidden="true" style="width: 16px; height: 16px; margin-top: 4px; border-radius: 50%; border: 2px solid #1d2236; background: #ddd3ee"></span>
+<div>
+<div class="strong">Placeholders I wrote</div>
+<div>The welcome screen text.</div></div></div>
+<div class="issue-row"><span aria-hidden="true" style="width: 16px; height: 16px; margin-top: 4px; border-radius: 50%; border: 2px solid #1d2236; background: #b3dfe0"></span>
+<div>
+<div class="strong">Excluded</div>
+<div>Q2 and Q12, because you crossed them out.</div></div></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 26px">
+<div>
+<h3 class="h3-spaced">It quotes the plan back</h3>
+<p class="muted">Every issue uses the designer’s own words, so it’s easy to find in the document.</p></div>
+<div>
+<h3 class="h3-spaced">It talks like a colleague</h3>
+<p class="muted">Plain language only. Designers never have to read or edit the file behind the study.</p></div>
+<div>
+<h3 class="h3-spaced">It can’t send anything by itself</h3>
+<p class="muted">Every new study starts as a draft. The designer previews it, then presses Go live.</p></div></div></div></section>
+<section id="results" class="w sec section" aria-labelledby="results-h">
+<div class="section-head">
+<h2 class="h2" id="results-h">Reading the postcards</h2>
+<p class="lede">What people said, next to what they did. Sample data again.</p></div>
+<div class="three" style="display: grid; gap: 24px; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px">
+<div class="stack-14">
+<div class="gp pad" style="background-color: var(--teal); height: 270px; padding: 26px; display: flex; flex-direction: column; justify-content: center">
+<div style="border: 2.6px solid #1d2236; background: #ffffff; color: #1d2236; border-radius: 12px; padding: 16px 18px; font-size: 1rem; display: flex; flex-direction: column; gap: 10px">
+<div><span class="strong">Going well:</span> 11 of 12 finished booking.</div>
+<div><span class="strong">Look at this:</span> 4 weren’t sure it had worked.</div>
+<div style="background: #f9dc68; border-radius: 8px; padding: 8px 12px">Starred: “I waited for something to happen.”</div></div></div>
+<h3 class="h3">What stands out</h3>
+<p class="muted">A summary written from the answers, with the good news as well as the bad.</p></div>
+<div class="stack-14">
+<div class="gp pad" style="background-color: var(--lil); height: 270px; padding: 26px; display: flex; flex-direction: column; justify-content: center"><svg class="drawing" role="img" aria-label="A page outline with warm spots where people clicked, mostly on a heading that isn’t a link" viewBox="0 0 270 170"><rect x="3" y="3" width="264" height="164" rx="12" fill="#ffffff" stroke="#1d2236" stroke-width="2.6"></rect><rect x="24" y="48" width="96" height="18" rx="5" fill="#1d2236"></rect><rect x="24" y="80" width="200" height="9" rx="4" fill="#c9cdd4"></rect><rect x="24" y="97" width="150" height="9" rx="4" fill="#c9cdd4"></rect><rect x="172" y="122" width="70" height="26" rx="13" fill="#b3dfe0" stroke="#1d2236" stroke-width="2.4"></rect><circle cx="62" cy="58" r="30" fill="#ff7468" opacity="0.5"></circle><circle cx="62" cy="58" r="13.5" fill="#ff7468" opacity="0.75"></circle><circle cx="84" cy="66" r="22" fill="#ff7468" opacity="0.5"></circle><circle cx="84" cy="66" r="9.9" fill="#ff7468" opacity="0.75"></circle><circle cx="206" cy="134" r="20" fill="#ff7468" opacity="0.5"></circle><circle cx="206" cy="134" r="9.0" fill="#ff7468" opacity="0.75"></circle><circle cx="150" cy="34" r="12" fill="#ff7468" opacity="0.5"></circle><circle cx="150" cy="34" r="5.4" fill="#ff7468" opacity="0.75"></circle></svg></div>
+<h3 class="h3">Where people clicked</h3>
+<p class="muted">Heatmaps for each page. Lots of clicks on something that isn’t a button is a finding.</p></div>
+<div class="stack-14">
+<div class="gp pad" style="background-color: var(--pnk); height: 270px; padding: 26px; display: flex; flex-direction: column; justify-content: center"><svg class="drawing" role="img" aria-label="The expected route goes from Home to Book to Done. Some people went to Help first, then finished" viewBox="0 0 270 170"><rect x="3" y="3" width="264" height="164" rx="12" fill="#ffffff" stroke="#1d2236" stroke-width="2.6"></rect><path d="M90 52 H98 M174 52 H182" stroke="#1d2236" stroke-width="3"></path><path d="M50 69 V122 H98 M176 122 H222 V69" fill="none" stroke="#1d2236" stroke-width="2.6" stroke-dasharray="6 5"></path><rect x="12" y="35" width="78" height="34" rx="10" fill="#ffffff" stroke="#1d2236" stroke-width="2.4"></rect><text x="51" y="57" text-anchor="middle" font-family="Outfit, sans-serif" font-size="15" font-weight="500" fill="#1d2236">Home</text><rect x="98" y="35" width="78" height="34" rx="10" fill="#b3dfe0" stroke="#1d2236" stroke-width="2.4"></rect><text x="137" y="57" text-anchor="middle" font-family="Outfit, sans-serif" font-size="15" font-weight="500" fill="#1d2236">Book</text><rect x="182" y="35" width="78" height="34" rx="10" fill="#f9dc68" stroke="#1d2236" stroke-width="2.4"></rect><text x="221" y="57" text-anchor="middle" font-family="Outfit, sans-serif" font-size="15" font-weight="500" fill="#1d2236">Done</text><rect x="98" y="105" width="78" height="34" rx="10" fill="#f6b9cc" stroke="#1d2236" stroke-width="2.4"></rect><text x="137" y="127" text-anchor="middle" font-family="Outfit, sans-serif" font-size="15" font-weight="500" fill="#1d2236">Help</text></svg></div>
+<h3 class="h3">Where they went instead</h3>
+<p class="muted">The route you expected, next to the ones people took, and whether they came back.</p></div></div></section>
+<section id="manners" class="w sec section" aria-labelledby="manners-h">
+<div class="section-head">
+<h2 class="h2" id="manners-h">Good manners</h2>
+<p class="lede">Participants are doing us a favour, so Postbox tries to behave like a decent host.</p></div>
+<div class="three grid-3">
+<div class="rule-loose">
+<h3 class="h3-small">No account, no sign-in</h3>
+<p class="muted">Open the link and start. Progress is saved, so the same link picks up where they left off.</p></div>
+<div class="rule-loose">
+<h3 class="h3-small">One question at a time</h3>
+<p class="muted">No wall of questions. The task clock stops while they answer.</p></div>
+<div class="rule-loose">
+<h3 class="h3-small">Told before they start</h3>
+<p class="muted">The first screen lists what gets recorded, in plain words.</p></div>
+<div class="rule-loose">
+<h3 class="h3-small">Typing stays private</h3>
+<p class="muted">It’s only read in fields where the task supplied the details, and the first screen says so. Personal emails and ID numbers are masked first.</p></div>
+<div class="rule-loose">
+<h3 class="h3-small">A task box that moves</h3>
+<p class="muted">Participants can drag it out of the way of the thing they’re testing.</p></div>
+<div class="rule-loose">
+<h3 class="h3-small">No changing the rules midway</h3>
+<p class="muted">If the study is updated, people part-way through keep the version they started.</p></div></div></section>
+<section id="changes" class="w sec section" aria-labelledby="changes-h">
+<div class="section-head">
+<h2 class="h2" id="changes-h">Then a study tested Postbox</h2>
+<p class="lede">I built a tool for finding usability problems. It had some. Feedback from a real study went straight back into it.</p></div>
+<div role="table" aria-label="What went wrong and what changed">
+<div role="row" class="chg chgh" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; font-size: 1.375rem; font-weight: 600; padding-bottom: 14px; border-bottom: 2px solid var(--ink)"><span role="columnheader">What went wrong</span><span role="columnheader">What changed</span></div>
+<div role="row" class="chg change-row"><span role="cell">People ended tasks by accident, and couldn’t get back.</span><span class="medium" role="cell"><span class="highlight">Giving up now asks first, and there’s a way back to a stopped task.</span></span></div>
+<div role="row" class="chg change-row"><span role="cell">The task box covered the page.</span><span class="medium" role="cell"><span class="highlight">It hides down to something much smaller.</span></span></div>
+<div role="row" class="chg change-row"><span role="cell">A made-up name matched a real person, and read like a scam.</span><span class="medium" role="cell"><span class="highlight">The intro says who runs the study, and that people in tasks are made up.</span></span></div>
+<div role="row" class="chg change-row"><span role="cell">Task times included hours of idle tabs.</span><span class="medium" role="cell"><span class="highlight">The clock notices when nobody’s there.</span></span></div>
+<div role="row" class="chg change-row"><span role="cell">The card sort was confusing.</span><span class="medium" role="cell"><span class="highlight">It can open with an example card, already sorted.</span></span></div></div></section>
+<section id="alpha" class="w sec section" aria-labelledby="alpha-h">
+<div class="section-head">
+<h2 class="h2" id="alpha-h">Still in alpha</h2>
+<p class="lede">Postbox started in October 2026. For now only our own designers can use it, while we try it on our own studies.</p></div>
+<div style="display: grid; gap: 24px; grid-template-columns: repeat(3, minmax(0, 1fr))">
+<div class="rule">
+<div class="stat">4</div>
+<div class="stat-note">study skills in Claude Code</div></div>
+<div class="rule">
+<div class="stat">1</div>
+<div class="stat-note">link per study</div></div>
+<div class="rule">
+<div class="stat">0</div>
+<div class="stat-note">lines of code for the designer</div></div></div></section>
+<div class="w section"><a href="design-system.html" class="gp pad" style="background-color: var(--lil); padding: 36px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; text-decoration: none"><span class="next-text"><span class="next-label">Next case study</span><span class="next-title">Built on: Government Design System</span></span><img class="stk" src="assets/stickers/ds.svg" alt="" width="120" height="120" style="--size: 130px; --turn: 5deg"></a></div>
+<section id="contact" class="band contact" aria-labelledby="contact-h">
+<div class="w contact-inner">
+<div class="contact-text">
+<h2 class="h2" id="contact-h">Want to talk shop about component libraries, or cats?</h2>
+<p class="large">Either works. I’m in Singapore.</p>
+<div class="contact-links"><a class="button-dark" href="mailto:yuenyimun@gmail.com">yuenyimun@gmail.com</a><a class="band-link" href="https://www.linkedin.com/in/yuen-yimun/">LinkedIn</a><a class="band-link" href="assets/Resume.pdf">Résumé</a></div></div>
+<div class="flex" aria-hidden="true"><img class="stk" src="assets/stickers/postbox.svg" alt="" width="120" height="120" style="--size: 170px; --turn: -7deg; --sh: #1d2236">
+<div class="contact-cat"><img class="stk" src="assets/stickers/cat.svg" alt="" width="120" height="120" style="--size: 140px; --turn: 9deg; --sh: #1d2236"></div></div></div></section>
+<footer class="w site-footer">Yimun Yuen, UX Engineer and Design System Co-Lead</footer>
+</main>
+</div>
+</body>
+</html>

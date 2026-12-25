@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  // Set the theme before the first paint, so dark mode doesn't flash white.
+  (function(){
+    var t; try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<title>Government Design System · Yimun Yuen</title>
+<meta name="description" content="The shared design system behind a government services platform, used by 11 product teams.">
+<link rel="canonical" href="https://yuenyimun.netlify.app/design-system.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yuenyimun.netlify.app/design-system.html">
+<meta property="og:title" content="Government Design System · Yimun Yuen">
+<meta property="og:description" content="The shared design system behind a government services platform, used by 11 product teams.">
+<meta property="og:image" content="https://yuenyimun.netlify.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="I design the system, build it, then teach AI to use it. Yimun Yuen, UX Engineer and Design System Co-Lead.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body data-page="design-system">
+
+<div class="page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="w header-bar">
+<a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="36" height="36">Yimun Yuen</a>
+<nav id="site-nav" class="links site-nav" aria-label="Main"><a class="nav-link" href="index.html#toolkit">Work</a><a class="nav-link" href="index.html#side">Side projects</a><a class="nav-link" href="index.html#about">About</a><a class="nav-link" href="index.html#changelog">Experience</a><a class="nav-link" href="index.html#tokens">Skills</a><a class="nav-link" href="#contact">Contact</a></nav>
+<div class="btns header-buttons">
+<button class="button-quiet" type="button" data-theme-toggle>Dark mode</button>
+<button type="button" class="menu button-quiet" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>Menu</button></div>
+</div></header>
+<main id="main">
+<div class="w case-top"><a class="back-link" href="index.html#toolkit">Back to the toolkit</a>
+<div class="hero case-hero">
+<div class="stack-24">
+<p class="label">Government Design System</p>
+<h1 class="h1 h1-case">No, we already built a component for that</h1>
+<p class="intro">The shared parts behind a government agency’s services platform, used daily by 11 product teams across five tracks. I <span class="nowrap">co-lead</span> the system and own its public-facing side.</p></div>
+<div class="gp herostk" style="background-color: var(--lil); height: 400px; display: grid; place-items: center"><img class="stk" src="assets/stickers/ds.svg" alt="" width="120" height="120" style="--size: 290px; --turn: 5deg"></div></div>
+<dl class="four meta case-facts">
+<div class="rule">
+<dt class="muted">Role</dt>
+<dd class="fact-value">Design System Co-Lead, UX Engineer</dd></div>
+<div class="rule">
+<dt class="muted">Status</dt>
+<dd class="fact-value">In daily use, since December 2022</dd></div>
+<div class="rule">
+<dt class="muted">Built with</dt>
+<dd class="fact-value">Vue, Figma, Storybook, GitLab</dd></div>
+<div class="rule">
+<dt class="muted">In the toolkit</dt>
+<dd class="fact-value">Built on</dd></div></dl></div>
+<section id="why" class="w sec section" aria-labelledby="why-h">
+<div class="section-head">
+<h2 class="h2" id="why-h">Eleven teams, one submit button</h2>
+<p class="lede">The platform pulls years of separate government systems into one place. Without shared parts, each team would bring its own idea of a button.</p></div>
+<div class="two" style="display: grid; gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px">
+<div class="stack-16">
+<div class="gp" aria-hidden="true" style="background-color: var(--pnk); min-height: 250px; padding: 32px; display: flex; flex-wrap: wrap; gap: 20px; align-content: center; align-items: center; justify-content: center"><span style="border: 2.6px solid #1d2236; background: #ff7468; border-radius: 99px; color: #1d2236; padding: 11px 20px; font-weight: 600; font-size: 1rem">Submit</span><span style="border: 2.6px solid #1d2236; background: #f9dc68; border-radius: 0; color: #1d2236; padding: 11px 20px; font-weight: 600; font-size: 1rem; letter-spacing: 0.06em">SUBMIT</span><span style="border: 2.6px solid #1d2236; background: #b3dfe0; border-radius: 12px; color: #1d2236; padding: 11px 20px; font-weight: 600; font-size: 1rem; padding: 7px 12px">Submit now</span><span style="border: 2.6px solid #1d2236; background: #ddd3ee; border-radius: 4px; color: #1d2236; padding: 11px 20px; font-weight: 600; font-size: 1rem; box-shadow: 0 5px 0 #1d2236">Send</span><span style="border: 2.6px solid #1d2236; background: #ffffff; border-radius: 20px; color: #1d2236; padding: 11px 20px; font-weight: 600; font-size: 1rem; font-weight: 400">Proceed</span><span style="border: 2.6px solid #1d2236; background: #f6b9cc; border-radius: 8px; color: #1d2236; padding: 11px 20px; font-weight: 600; font-size: 1rem; padding: 16px 30px">OK</span></div>
+<h3 class="h3">Separate patterns, drifting</h3>
+<p class="muted">Every team solves the same button again, slightly differently. Users notice, even if they can’t say what’s wrong.</p></div>
+<div class="stack-16">
+<div class="gp" aria-hidden="true" style="background-color: var(--teal); min-height: 250px; padding: 32px; display: flex; flex-wrap: wrap; gap: 20px; align-content: center; align-items: center; justify-content: center"><span class="sample-button">Submit</span><span class="sample-button">Submit</span><span class="sample-button">Submit</span><span class="sample-button">Submit</span><span class="sample-button">Submit</span><span class="sample-button">Submit</span></div>
+<h3 class="h3">One part, shared</h3>
+<p class="muted">Built, tested and documented once. Teams spend their time on the service, not on the submit button.</p></div></div></section>
+<section id="split" class="w sec section" aria-labelledby="split-h">
+<div class="section-head">
+<h2 class="h2" id="split-h">One system became two, on purpose</h2>
+<p class="lede">It started as a single library. In July 2024 we split it, because the public and our own officers need very different things from a screen.</p></div>
+<div class="gp pad" style="background-color: var(--yel); padding: 44px">
+<div class="spk" style="display: grid; grid-template-columns: minmax(0, 5fr) 90px minmax(0, 6fr); gap: 20px 12px; align-items: center">
+<div style="border: 2.6px solid #1d2236; background: #ffffff; color: #1d2236; border-radius: 14px; box-shadow: 0 6px 0 #1d2236; padding: 28px; display: flex; flex-direction: column; gap: 8px">
+<h3 style="font-size: 1.625rem; line-height: 1.25; font-weight: 600">The hub</h3>
+<p>Shared foundations: colour, type, spacing, accessibility and the way components behave.</p></div><svg aria-hidden="true" viewBox="0 0 90 220" style="width: 100%; height: 220px"><path d="M0 110 H40 M40 110 V55 Q40 45 50 45 H88 M40 110 V165 Q40 175 50 175 H88" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div style="border: 2.6px solid #1d2236; background: #ffffff; color: #1d2236; border-radius: 14px; box-shadow: 0 6px 0 #1d2236; background: #b3dfe0; padding: 24px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<h3 class="h3">Public-facing</h3>
+<p class="fill">For people applying for things. Calm, roomy, works on a phone.</p>
+<p style="font-weight: 600; font-size: 1rem">I own this one</p></div>
+<div style="border: 2.6px solid #1d2236; background: #ffffff; color: #1d2236; border-radius: 14px; box-shadow: 0 6px 0 #1d2236; background: #f6b9cc; padding: 24px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<h3 class="h3">Internal</h3>
+<p class="fill">For officers working through cases all day. Dense, fast, built for big screens.</p>
+<p style="font-weight: 600; font-size: 1rem">A colleague owns this one</p></div></div></div></div></section>
+<section id="demo" class="w sec section" aria-labelledby="demo-h">
+<div class="section-head">
+<h2 class="h2" id="demo-h">Change it once</h2>
+<p class="lede">This is what a design token does. Pick a colour or a corner, and watch three teams’ screens follow. The services are made up. Sorry, Mochi.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 18px 44px; margin-bottom: 24px">
+<div role="group" aria-label="--accent" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"><span style="font: 500 1rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; margin-right: 6px">--accent</span>
+<button type="button" class="chip on choice" data-class="kc0" aria-pressed="true" data-pressed="ka0" data-set='{"accent": 0}'>Coral</button>
+<button type="button" class="chip choice" data-class="kc1" aria-pressed="false" data-pressed="ka1" data-set='{"accent": 1}'>Teal</button>
+<button type="button" class="chip choice" data-class="kc2" aria-pressed="false" data-pressed="ka2" data-set='{"accent": 2}'>Yellow</button>
+<button type="button" class="chip choice" data-class="kc3" aria-pressed="false" data-pressed="ka3" data-set='{"accent": 3}'>Lilac</button></div>
+<div role="group" aria-label="--corner" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"><span style="font: 500 1rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; margin-right: 6px">--corner</span>
+<button type="button" class="chip on choice" data-class="rc0" aria-pressed="true" data-pressed="ra0" data-set='{"corner": 0}'>Round</button>
+<button type="button" class="chip choice" data-class="rc1" aria-pressed="false" data-pressed="ra1" data-set='{"corner": 1}'>Square</button></div></div>
+<div class="gp pad" style="background-color: var(--teal); padding: 40px 32px">
+<div class="skin c0 r0" data-class="skin">
+<div class="three" aria-hidden="true" style="display: grid; gap: 24px; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start">
+<div class="sample-screen"><span class="sample-title">Apply</span><span style="display: flex; gap: 8px"><span class="tk tr sample-progress"></span><span class="tk tr sample-progress"></span><span class="tr sample-progress"></span></span><span class="stack-4"><span class="medium">Name</span><span class="tf sample-field">Mochi</span></span><span class="stack-4"><span class="medium">Species</span><span class="tf sample-field">Cat</span></span><span class="tk tr sample-action">Continue</span></div>
+<div class="sample-screen"><span class="sample-title">My applications</span><span class="sample-row"><span>Cat licence</span><span class="tk tr sample-tag">Approved</span></span><span class="sample-row"><span>Second cat licence</span><span class="tk tr sample-tag">In review</span></span><span class="sample-row"><span>Third cat licence</span><span class="tk tr sample-tag">Really?</span></span><span class="tk tr sample-action">Apply again</span></div>
+<div class="sample-screen"><span class="sample-title">Payment</span><span class="sample-row"><span>Licence fee</span><strong class="strong">$15.00</strong></span><span class="sample-row"><span>Paid by</span><span>Card</span></span><span class="stack-4"><span class="medium">Email receipt to</span><span class="tf sample-field">mochi@example.com</span></span><span class="tk tr sample-action">Pay now</span></div></div></div>
+<p aria-live="polite" data-text="said" style="margin: 26px 0 0; font-weight: 500">Two tokens, three screens, nobody had to be asked.</p></div></section>
+<section id="rules" class="w sec section" aria-labelledby="rules-h">
+<div class="section-head">
+<h2 class="h2" id="rules-h">Every rule comes with a reason</h2>
+<p class="lede">“Because the design system says so” isn’t an answer. Here are three of ours.</p></div>
+<div class="three" style="display: grid; gap: 24px; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px">
+<div class="stack-14">
+<div class="gp" aria-hidden="true" style="background-color: var(--pnk); height: 210px; display: grid; place-items: center; font-size: 1rem">
+<div style="border: 2.6px solid #1d2236; background: #ffffff; color: #1d2236; border-radius: 14px; box-shadow: 0 6px 0 #1d2236; padding: 20px; width: 240px; display: flex; flex-direction: column; gap: 10px"><span style="color: #b3261e; font-weight: 500">Enter your cat’s name</span><span style="border: 2.4px solid #1d2236; border-color: #b3261e; border-radius: 8px; height: 40px"></span><span style="border: 2.4px solid #1d2236; background: #ff7468; border-radius: 99px; padding: 7px 18px; align-self: flex-start; font-weight: 600">Submit</span></div></div>
+<h3 class="h3">Don’t disable the button</h3>
+<p class="muted">A greyed-out button never says why. Keep it working, and explain what’s missing when it’s pressed.</p></div>
+<div class="stack-14">
+<div class="gp" aria-hidden="true" style="background-color: var(--yel); height: 210px; display: grid; place-items: center; font-size: 1rem">
+<div style="border: 2.6px solid #1d2236; background: #ffffff; color: #1d2236; border-radius: 14px; box-shadow: 0 6px 0 #1d2236; padding: 22px 34px; font-size: 1.5rem; display: flex; flex-direction: column; gap: 14px"><span style="text-decoration: line-through; color: #0b4fd0; font-weight: 600">Pending</span><span class="strong">Pending</span></div></div>
+<h3 class="h3">Pending is black, not blue</h3>
+<p class="muted">Blue text looks like a link, so people may try to press it. A status should just sit there and be a status.</p></div>
+<div class="stack-14">
+<div class="gp" aria-hidden="true" style="background-color: var(--lil); height: 210px; display: grid; place-items: center; font-size: 1rem">
+<div style="border: 2.6px solid #1d2236; background: #ffffff; color: #1d2236; border-radius: 14px; box-shadow: 0 6px 0 #1d2236; padding: 20px; width: 240px; display: flex; flex-direction: column; gap: 8px"><span class="medium">Any other cats? (optional)</span><span style="border: 2.4px solid #1d2236; border-radius: 8px; padding: 9px 12px; display: flex; justify-content: space-between">Select an option <span>▾</span></span></div></div>
+<h3 class="h3">Leave yes or no blank</h3>
+<p class="muted">Filling in “No” for someone is answering for them. Start empty and let them choose.</p></div></div></section>
+<section id="checks" class="w sec section" aria-labelledby="checks-h">
+<div class="section-head">
+<h2 class="h2" id="checks-h">The unglamorous part</h2>
+<p class="lede">Most of the job is making sure Tuesday’s fix doesn’t break Wednesday.</p></div>
+<div class="three grid-3">
+<div class="rule-stack">
+<h3 class="h3">Does it work for everyone?</h3>
+<p class="muted">An accessibility scan runs on the component examples with every build, against WCAG AA. Then a person checks what a scan can’t.</p></div>
+<div class="rule-stack">
+<h3 class="h3">Does it still look right?</h3>
+<p class="muted">Screenshots are compared before and after, on desktop and mobile, so a small fix can’t quietly move something else.</p></div>
+<div class="rule-stack">
+<h3 class="h3">Can teams upgrade safely?</h3>
+<p class="muted">Every change goes in the changelog. Old options warn first, and only go away in the next major version.</p></div></div>
+<div class="gp pad" style="background-color: var(--pnk); padding: 40px; margin-top: 48px">
+<div style="border: 2.6px solid #1d2236; background: #ffffff; color: #1d2236; border-radius: 14px; box-shadow: 0 6px 0 #1d2236; padding: 26px 28px; max-width: 760px; margin: 0 auto">
+<h3 style="margin: 0 0 8px; font-size: 1.375rem; font-weight: 600">From the December 2026 changelog</h3>
+<ul class="plain-list">
+<li class="log-row"><span class="log-tag">Fix</span><span>Dropdowns now tell screen readers they open a list, not a menu.</span></li>
+<li class="log-row"><span class="log-tag">Fix</span><span>Wide tables stopped scrolling sideways on desktops that had room.</span></li>
+<li class="log-row"><span class="log-tag">Fix</span><span>Clicking the last link in a page menu no longer highlights the one before it.</span></li>
+<li class="log-row"><span style="background: #f9dc68; border-radius: 99px; padding: 2px 0; text-align: center; font-size: 1rem; font-weight: 500">Better</span><span>The “file is corrupted” message now says what to do about it.</span></li></ul></div></div></section>
+<section id="truth" class="w sec section" aria-labelledby="truth-h">
+<div class="section-head">
+<h2 class="h2" id="truth-h">Two homes, one truth</h2>
+<p class="lede">Designers and developers each get the system where they already work.</p></div>
+<div class="three grid-3">
+<div class="rule-stack">
+<h3 class="h3">Storybook, for code</h3>
+<p class="muted">Every component, state and option, running live. If it isn’t in Storybook, it doesn’t exist yet.</p></div>
+<div class="rule-stack">
+<h3 class="h3">Figma, for design</h3>
+<p class="muted">Principles, guidelines and usage. Colours, type and spacing are variables, so a change carries through.</p></div>
+<div class="rule-stack">
+<h3 class="h3">A bridge between them</h3>
+<p class="muted">Code Connect links the two, so a designer’s frame points to the real component and not to a lookalike.</p></div></div></section>
+<section id="agents" class="w sec section" aria-labelledby="agents-h">
+<div class="section-head">
+<h2 class="h2" id="agents-h">The newest team member reads everything</h2>
+<p class="lede">The design system now has readers who aren’t people.</p></div>
+<div class="two" style="display: grid; gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 48px; align-items: center">
+<div class="gp" style="background-color: var(--yel); min-height: 300px; display: grid; place-items: center"><img class="stk" src="assets/stickers/harness.svg" alt="" width="120" height="120" style="--size: 200px; --turn: -5deg"></div>
+<div class="stack-18">
+<p>AI tools are good at inventing a button that looks almost right. So each component group has a skill: a plain file that tells the agent what exists, how to use it and what to avoid.</p>
+<p>When a component changes, its skill changes with it. It’s the same job as writing documentation, with a reader who takes everything literally.</p>
+<p class="muted">Those 23 skills are what the Design Harness builds with.</p></div></div></section>
+<section id="nums" class="w sec section" aria-labelledby="nums-h">
+<div class="section-head">
+<h2 class="h2" id="nums-h">Three years in</h2>
+<p class="lede">No big launch. Just a lot of small, boring, useful releases.</p></div>
+<dl class="nums" style="display: grid; gap: 24px; grid-template-columns: repeat(4, minmax(0, 1fr))">
+<div class="stat-block">
+<dt class="muted">product teams using it</dt>
+<dd class="stat-value">11</dd></div>
+<div class="stat-block">
+<dt class="muted">releases since May 2023</dt>
+<dd class="stat-value">100</dd></div>
+<div class="stat-block">
+<dt class="muted">components, big and small</dt>
+<dd class="stat-value">116</dd></div>
+<div class="stat-block">
+<dt class="muted">libraries, one family</dt>
+<dd class="stat-value">2</dd></div></dl></section>
+<div class="w section"><a href="ux-kb.html" class="gp pad" style="background-color: var(--pnk); padding: 36px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; text-decoration: none"><span class="next-text"><span class="next-label">Next case study</span><span class="next-title">Know: UX-KB</span></span><img class="stk" src="assets/stickers/kb.svg" alt="" width="120" height="120" style="--size: 130px; --turn: 5deg"></a></div>
+<section id="contact" class="band contact" aria-labelledby="contact-h">
+<div class="w contact-inner">
+<div class="contact-text">
+<h2 class="h2" id="contact-h">Want to talk shop about component libraries, or cats?</h2>
+<p class="large">Either works. I’m in Singapore.</p>
+<div class="contact-links"><a class="button-dark" href="mailto:yuenyimun@gmail.com">yuenyimun@gmail.com</a><a class="band-link" href="https://www.linkedin.com/in/yuen-yimun/">LinkedIn</a><a class="band-link" href="assets/Resume.pdf">Résumé</a></div></div>
+<div class="flex" aria-hidden="true"><img class="stk" src="assets/stickers/postbox.svg" alt="" width="120" height="120" style="--size: 170px; --turn: -7deg; --sh: #1d2236">
+<div class="contact-cat"><img class="stk" src="assets/stickers/cat.svg" alt="" width="120" height="120" style="--size: 140px; --turn: 9deg; --sh: #1d2236"></div></div></div></section>
+<footer class="w site-footer">Yimun Yuen, UX Engineer and Design System Co-Lead</footer>
+</main>
+</div>
+</body>
+</html>

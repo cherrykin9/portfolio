@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  // Set the theme before the first paint, so dark mode doesn't flash white.
+  (function(){
+    var t; try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<title>UX-KB · Yimun Yuen</title>
+<meta name="description" content="A design team’s memory. It answers with its source, or tells you who to ask.">
+<link rel="canonical" href="https://yuenyimun.netlify.app/ux-kb.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yuenyimun.netlify.app/ux-kb.html">
+<meta property="og:title" content="UX-KB · Yimun Yuen">
+<meta property="og:description" content="A design team’s memory. It answers with its source, or tells you who to ask.">
+<meta property="og:image" content="https://yuenyimun.netlify.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="I design the system, build it, then teach AI to use it. Yimun Yuen, UX Engineer and Design System Co-Lead.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body data-page="ux-kb">
+
+<div class="page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="w header-bar">
+<a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="36" height="36">Yimun Yuen</a>
+<nav id="site-nav" class="links site-nav" aria-label="Main"><a class="nav-link" href="index.html#toolkit">Work</a><a class="nav-link" href="index.html#side">Side projects</a><a class="nav-link" href="index.html#about">About</a><a class="nav-link" href="index.html#changelog">Experience</a><a class="nav-link" href="index.html#tokens">Skills</a><a class="nav-link" href="#contact">Contact</a></nav>
+<div class="btns header-buttons">
+<button class="button-quiet" type="button" data-theme-toggle>Dark mode</button>
+<button type="button" class="menu button-quiet" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>Menu</button></div>
+</div></header>
+<main id="main">
+<div class="w case-top"><a class="back-link" href="index.html#toolkit">Back to the toolkit</a>
+<div class="hero case-hero">
+<div class="stack-24">
+<p class="label">UX-KB</p>
+<h1 class="h1 h1-case">You get an answer, or you get a name</h1>
+<p class="intro">UX-KB is our design team’s memory: the guidelines, the decisions and the reasons behind them. Ask in plain words. It answers with its source, or says it doesn’t know and tells you who might.</p></div>
+<div class="gp herostk" style="background-color: var(--pnk); height: 400px; display: grid; place-items: center"><img class="stk" src="assets/stickers/kb.svg" alt="" width="120" height="120" style="--size: 290px; --turn: -5deg"></div></div>
+<dl class="four meta case-facts">
+<div class="rule">
+<dt class="muted">Role</dt>
+<dd class="fact-value">Creator and maintainer</dd></div>
+<div class="rule">
+<dt class="muted">Status</dt>
+<dd class="fact-value">Started November 2026, growing</dd></div>
+<div class="rule">
+<dt class="muted">Built with</dt>
+<dd class="fact-value">Claude Code skills, Markdown, GitLab</dd></div>
+<div class="rule">
+<dt class="muted">In the toolkit</dt>
+<dd class="fact-value">Know</dd></div></dl></div>
+<section id="shelf" class="w sec section" aria-labelledby="shelf-h">
+<div class="section-head">
+<h2 class="h2" id="shelf-h">87 entries, one shelf</h2>
+<p class="lede">The rules were in guideline docs. The reasons were in people’s heads, which is a risky place to keep them. Now they sit together.</p></div>
+<div class="gp shelf" style="background-color: var(--pnk); padding: 48px 32px 0"><svg class="drawing" role="img" aria-label="A shelf of 87 books, one for each entry, coloured by type" viewBox="0 0 1072 142"><rect x="6.0" y="46" width="10.6" height="78" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="18.2" y="21" width="10.6" height="103" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="30.4" y="13" width="10.6" height="111" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="42.6" y="27" width="10.6" height="97" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="54.8" y="39" width="10.6" height="85" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="67.0" y="17" width="10.6" height="107" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="79.2" y="14" width="10.6" height="110" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="91.4" y="34" width="10.6" height="90" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="103.6" y="32" width="10.6" height="92" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="115.8" y="14" width="10.6" height="110" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="128.0" y="18" width="10.6" height="106" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="140.2" y="41" width="10.6" height="83" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="152.4" y="25" width="10.6" height="99" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="164.6" y="13" width="10.6" height="111" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="176.8" y="22" width="10.6" height="102" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="189.0" y="45" width="10.6" height="79" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="201.2" y="20" width="10.6" height="104" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="213.4" y="13" width="10.6" height="111" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="225.6" y="28" width="10.6" height="96" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="237.8" y="37" width="10.6" height="87" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="250.0" y="16" width="10.6" height="108" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="262.2" y="15" width="10.6" height="109" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="274.4" y="35" width="10.6" height="89" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="286.6" y="30" width="10.6" height="94" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="298.8" y="13" width="10.6" height="111" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="311.0" y="19" width="10.6" height="105" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="323.2" y="43" width="10.6" height="81" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="335.4" y="24" width="10.6" height="100" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="347.6" y="13" width="10.6" height="111" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="359.8" y="24" width="10.6" height="100" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="372.0" y="43" width="10.6" height="81" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="384.2" y="19" width="10.6" height="105" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="396.4" y="13" width="10.6" height="111" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="408.6" y="30" width="10.6" height="94" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="420.8" y="35" width="10.6" height="89" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="433.0" y="15" width="10.6" height="109" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="445.2" y="16" width="10.6" height="108" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="457.4" y="37" width="10.6" height="87" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="469.6" y="28" width="10.6" height="96" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="481.8" y="13" width="10.6" height="111" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="494.0" y="20" width="10.6" height="104" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="506.2" y="45" width="10.6" height="79" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="518.4" y="22" width="10.6" height="102" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="530.6" y="13" width="10.6" height="111" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="542.8" y="25" width="10.6" height="99" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="555.0" y="41" width="10.6" height="83" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="567.2" y="18" width="10.6" height="106" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="579.4" y="14" width="10.6" height="110" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="591.6" y="32" width="10.6" height="92" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="603.8" y="33" width="10.6" height="91" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="616.0" y="14" width="10.6" height="110" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="628.2" y="17" width="10.6" height="107" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="640.4" y="39" width="10.6" height="85" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="652.6" y="27" width="10.6" height="97" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="664.8" y="13" width="10.6" height="111" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="677.0" y="21" width="10.6" height="103" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="689.2" y="46" width="10.6" height="78" rx="2.5" fill="#f9dc68" stroke="#1d2236" stroke-width="1.8"></rect><rect x="701.4" y="21" width="10.6" height="103" rx="2.5" fill="#ff7468" stroke="#1d2236" stroke-width="1.8"></rect><rect x="713.6" y="13" width="10.6" height="111" rx="2.5" fill="#ff7468" stroke="#1d2236" stroke-width="1.8"></rect><rect x="725.8" y="27" width="10.6" height="97" rx="2.5" fill="#ff7468" stroke="#1d2236" stroke-width="1.8"></rect><rect x="738.0" y="39" width="10.6" height="85" rx="2.5" fill="#ff7468" stroke="#1d2236" stroke-width="1.8"></rect><rect x="750.2" y="17" width="10.6" height="107" rx="2.5" fill="#ff7468" stroke="#1d2236" stroke-width="1.8"></rect><rect x="762.4" y="14" width="10.6" height="110" rx="2.5" fill="#ff7468" stroke="#1d2236" stroke-width="1.8"></rect><rect x="774.6" y="34" width="10.6" height="90" rx="2.5" fill="#ff7468" stroke="#1d2236" stroke-width="1.8"></rect><rect x="786.8" y="32" width="10.6" height="92" rx="2.5" fill="#ff7468" stroke="#1d2236" stroke-width="1.8"></rect><rect x="799.0" y="14" width="10.6" height="110" rx="2.5" fill="#ff7468" stroke="#1d2236" stroke-width="1.8"></rect><rect x="811.2" y="18" width="10.6" height="106" rx="2.5" fill="#ff7468" stroke="#1d2236" stroke-width="1.8"></rect><rect x="823.4" y="41" width="10.6" height="83" rx="2.5" fill="#ff7468" stroke="#1d2236" stroke-width="1.8"></rect><rect x="835.6" y="25" width="10.6" height="99" rx="2.5" fill="#ff7468" stroke="#1d2236" stroke-width="1.8"></rect><rect x="847.8" y="13" width="10.6" height="111" rx="2.5" fill="#ff7468" stroke="#1d2236" stroke-width="1.8"></rect><rect x="860.0" y="23" width="10.6" height="101" rx="2.5" fill="#ff7468" stroke="#1d2236" stroke-width="1.8"></rect><rect x="872.2" y="44" width="10.6" height="80" rx="2.5" fill="#b3dfe0" stroke="#1d2236" stroke-width="1.8"></rect><rect x="884.4" y="20" width="10.6" height="104" rx="2.5" fill="#b3dfe0" stroke="#1d2236" stroke-width="1.8"></rect><rect x="896.6" y="13" width="10.6" height="111" rx="2.5" fill="#b3dfe0" stroke="#1d2236" stroke-width="1.8"></rect><rect x="908.8" y="29" width="10.6" height="95" rx="2.5" fill="#b3dfe0" stroke="#1d2236" stroke-width="1.8"></rect><rect x="921.0" y="37" width="10.6" height="87" rx="2.5" fill="#b3dfe0" stroke="#1d2236" stroke-width="1.8"></rect><rect x="933.2" y="16" width="10.6" height="108" rx="2.5" fill="#b3dfe0" stroke="#1d2236" stroke-width="1.8"></rect><rect x="945.4" y="15" width="10.6" height="109" rx="2.5" fill="#b3dfe0" stroke="#1d2236" stroke-width="1.8"></rect><rect x="957.6" y="36" width="10.6" height="88" rx="2.5" fill="#b3dfe0" stroke="#1d2236" stroke-width="1.8"></rect><rect x="969.8" y="30" width="10.6" height="94" rx="2.5" fill="#b3dfe0" stroke="#1d2236" stroke-width="1.8"></rect><rect x="982.0" y="13" width="10.6" height="111" rx="2.5" fill="#b3dfe0" stroke="#1d2236" stroke-width="1.8"></rect><rect x="994.2" y="19" width="10.6" height="105" rx="2.5" fill="#b3dfe0" stroke="#1d2236" stroke-width="1.8"></rect><rect x="1006.4" y="43" width="10.6" height="81" rx="2.5" fill="#ddd3ee" stroke="#1d2236" stroke-width="1.8"></rect><rect x="1018.6" y="24" width="10.6" height="100" rx="2.5" fill="#ddd3ee" stroke="#1d2236" stroke-width="1.8"></rect><rect x="1030.8" y="13" width="10.6" height="111" rx="2.5" fill="#ddd3ee" stroke="#1d2236" stroke-width="1.8"></rect><rect x="1043.0" y="24" width="10.6" height="100" rx="2.5" fill="#ddd3ee" stroke="#1d2236" stroke-width="1.8"></rect><rect x="1055.2" y="42" width="10.6" height="82" rx="2.5" fill="#ddd3ee" stroke="#1d2236" stroke-width="1.8"></rect><rect x="0" y="124" width="1072" height="14" rx="3" fill="#1d2236"></rect></svg>
+<div style="height: 34px"></div></div>
+<ul class="four" style="list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(4, minmax(0, 1fr))">
+<li class="legend"><span aria-hidden="true" style="flex: none; width: 16px; height: 16px; border: 2px solid #1d2236; background: #f9dc68; border-radius: 4px; outline: 1px solid var(--line)"></span><span><strong class="legend-count">57</strong><br>Design system guidelines</span></li>
+<li class="legend"><span aria-hidden="true" style="flex: none; width: 16px; height: 16px; border: 2px solid #1d2236; background: #ff7468; border-radius: 4px; outline: 1px solid var(--line)"></span><span><strong class="legend-count">14</strong><br>Copy guidelines</span></li>
+<li class="legend"><span aria-hidden="true" style="flex: none; width: 16px; height: 16px; border: 2px solid #1d2236; background: #b3dfe0; border-radius: 4px; outline: 1px solid var(--line)"></span><span><strong class="legend-count">11</strong><br>Decisions</span></li>
+<li class="legend"><span aria-hidden="true" style="flex: none; width: 16px; height: 16px; border: 2px solid #1d2236; background: #ddd3ee; border-radius: 4px; outline: 1px solid var(--line)"></span><span><strong class="legend-count">5</strong><br>Design guidelines</span></li></ul></section>
+<section id="demo" class="w sec section" aria-labelledby="demo-h">
+<div class="section-head">
+<h2 class="h2" id="demo-h">Go on, ask it something</h2>
+<p class="lede">Real rules from the shelf, with the answers shortened for this page. The last two are the ones I’m proudest of.</p></div>
+<div role="group" aria-label="Pick a question" style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px">
+<button type="button" class="chip on choice-left" data-class="c0" aria-pressed="true" data-pressed="a0" data-set='{"question": 0}'>How many rows should a table show?</button>
+<button type="button" class="chip choice-left" data-class="c1" aria-pressed="false" data-pressed="a1" data-set='{"question": 1}'>Is this a button or a link?</button>
+<button type="button" class="chip choice-left" data-class="c2" aria-pressed="false" data-pressed="a2" data-set='{"question": 2}'>Can headings be in title case?</button>
+<button type="button" class="chip choice-left" data-class="c3" aria-pressed="false" data-pressed="a3" data-set='{"question": 3}'>How do we word a rejection?</button>
+<button type="button" class="chip choice-left" data-class="c4" aria-pressed="false" data-pressed="a4" data-set='{"question": 4}'>Who was in that study?</button></div>
+<div class="gp pad ans" style="background-color: var(--yel); padding: 44px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 36px; align-items: center">
+<div aria-hidden="true">
+<div class="" data-class="sBot"><img class="stk" src="assets/stickers/bot.svg" alt="" width="120" height="120" style="--size: 190px; --turn: -4deg"></div>
+<div class="hide" data-class="sSm"><img class="stk" src="assets/stickers/kb.svg" alt="" width="120" height="120" style="--size: 190px; --turn: 4deg"></div>
+<div class="hide" data-class="sWin"><img class="stk" src="assets/stickers/winston.svg" alt="" width="120" height="120" style="--size: 190px; --turn: -3deg"></div></div>
+<div aria-live="polite" style="border: 2.6px solid #1d2236; background: #ffffff; color: #1d2236; border-radius: 14px; box-shadow: 0 6px 0 #1d2236; padding: 28px 30px; max-width: 640px; display: flex; flex-direction: column; gap: 12px">
+<div class="strong"><span data-text="who">DS Bot</span> says</div>
+<div data-text="ans" style="font-size: 1.5rem; line-height: 1.35; font-weight: 500">Beep boop. 10 to 20 rows on desktop, 5 to 10 on mobile and tablet. Past that, add pagination.</div>
+<div data-text="src" style="align-self: flex-start; background: #b3dfe0; border-radius: 16px; padding: 5px 14px; font-size: 1rem; font-weight: 500">Source: Table, design system guideline</div></div></div></section>
+<section id="people" class="w sec section" aria-labelledby="people-h">
+<div class="section-head">
+<h2 class="h2" id="people-h">Three librarians</h2>
+<p class="lede">Questions go to whoever knows the subject. It’s one knowledge base, but “Winston says no” lands better than “error”.</p></div>
+<div class="three" style="display: grid; gap: 24px; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 44px">
+<div class="stack-16">
+<div class="gp" style="background-color: var(--yel); height: 250px; display: grid; place-items: center"><img class="stk" src="assets/stickers/kb.svg" alt="" width="120" height="120" style="--size: 176px; --turn: -4deg"></div>
+<h3 class="h3-large">SM</h3>
+<p class="muted">Everything else, and all the history. Named after a former colleague who always had the answer. SM also stands for Source Master, System Memory and, when it depends, Sometimes Maybe.</p></div>
+<div class="stack-16">
+<div class="gp" style="background-color: var(--lil); height: 250px; display: grid; place-items: center"><img class="stk" src="assets/stickers/bot.svg" alt="" width="120" height="120" style="--size: 176px; --turn: 3deg"></div>
+<h3 class="h3-large">DS Bot</h3>
+<p class="muted">Components, tokens and spacing. It doesn’t do opinions. It does specs, reasons and sources. Beep boop.</p></div>
+<div class="stack-16">
+<div class="gp" style="background-color: var(--teal); height: 250px; display: grid; place-items: center"><img class="stk" src="assets/stickers/winston.svg" alt="" width="120" height="120" style="--size: 176px; --turn: -3deg"></div>
+<h3 class="h3-large">Winston</h3>
+<p class="muted">Wording and tone. The intern who actually read the style guide. All of it.</p></div></div></section>
+<section id="test" class="w sec section" aria-labelledby="test-h">
+<div class="section-head">
+<h2 class="h2" id="test-h">“Not found” is a passing answer</h2>
+<p class="lede">I tested it with 20 questions. A confident wrong answer would fail. An honest shrug, with a name attached, passes.</p></div>
+<div class="two" style="display: grid; gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 48px; align-items: center">
+<div class="gp pad" style="background-color: var(--lil); padding: 36px">
+<div class="sq" role="img" aria-label="Twenty test questions: 11 answered with a source, 7 honestly not found, 1 refused, 1 partly answered" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px"><span class="tile-yes">✓</span><span class="tile-yes">✓</span><span class="tile-yes">✓</span><span class="tile-yes">✓</span><span class="tile-yes">✓</span><span class="tile-yes">✓</span><span class="tile-yes">✓</span><span class="tile-yes">✓</span><span class="tile-yes">✓</span><span class="tile-yes">✓</span><span class="tile-yes">✓</span><span class="tile-unknown">?</span><span class="tile-unknown">?</span><span class="tile-unknown">?</span><span class="tile-unknown">?</span><span class="tile-unknown">?</span><span class="tile-unknown">?</span><span class="tile-unknown">?</span><span style="aspect-ratio: 1; display: grid; place-items: center; border: 2.6px solid #1d2236; border-radius: 10px; background: #f6b9cc; color: #1d2236; font-size: 1.5rem; font-weight: 600">✕</span><span style="aspect-ratio: 1; display: grid; place-items: center; border: 2.6px solid #1d2236; border-radius: 10px; background: #ffffff; color: #1d2236; font-size: 1.5rem; font-weight: 600">½</span></div></div>
+<div class="stack-20">
+<ul class="plain-list">
+<li class="result-row"><span aria-hidden="true" style="width: 34px; height: 34px; display: grid; place-items: center; border: 2px solid #1d2236; outline: 1px solid var(--line); border-radius: 8px; background: #b3dfe0; color: #1d2236; font-weight: 600">✓</span><strong class="result-count">11</strong><span>Answered, with a source</span></li>
+<li class="result-row"><span aria-hidden="true" style="width: 34px; height: 34px; display: grid; place-items: center; border: 2px solid #1d2236; outline: 1px solid var(--line); border-radius: 8px; background: #f9dc68; color: #1d2236; font-weight: 600">?</span><strong class="result-count">7</strong><span>Not found, and said so</span></li>
+<li class="result-row"><span aria-hidden="true" style="width: 34px; height: 34px; display: grid; place-items: center; border: 2px solid #1d2236; outline: 1px solid var(--line); border-radius: 8px; background: #f6b9cc; color: #1d2236; font-weight: 600">✕</span><strong class="result-count">1</strong><span>Refused, correctly</span></li>
+<li class="result-row"><span aria-hidden="true" style="width: 34px; height: 34px; display: grid; place-items: center; border: 2px solid #1d2236; outline: 1px solid var(--line); border-radius: 8px; background: #ffffff; color: #1d2236; font-weight: 600">½</span><strong class="result-count">1</strong><span>Partly answered</span></li></ul>
+<p>The partial one asked why we use step indicators on long forms. The guideline was there. The decision behind it had never been written down.</p>
+<p class="muted">Results from 27 November 2026, using starter questions. Next, the ones designers really ask.</p></div></div></section>
+<section id="search" class="w sec section" aria-labelledby="search-h">
+<div class="section-head">
+<h2 class="h2" id="search-h">I skipped the clever search</h2>
+<p class="lede">Most tools like this start with a vector database. This one starts with a table of contents, on purpose.</p></div>
+<ol class="three" style="list-style: none; margin: 0 0 48px; padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(3, minmax(0, 1fr))">
+<li class="step search-step"><span class="num step-number-pink">1</span>
+<h3 class="h3-tight">Read the index</h3>
+<p>One line per entry, with a summary good enough to act on.</p></li>
+<li class="step search-step"><span class="num step-number-pink">2</span>
+<h3 class="h3-tight">Open five at most</h3>
+<p>Only the entries that match, and only the parts that matter.</p></li>
+<li class="step search-step"><span class="num step-number-pink">3</span>
+<h3 class="h3-tight">Answer with the source</h3>
+<p>Every claim links to its entry. No match means “not found”.</p></li></ol>
+<div class="three grid-3">
+<div class="rule-loose">
+<h3 class="h3-spaced">It’s small and tidy</h3>
+<p class="muted">87 structured entries don’t need heavy machinery to search.</p></div>
+<div class="rule-loose">
+<h3 class="h3-spaced">Rules need their context</h3>
+<p class="muted">Chopping documents into chunks can split a rule from its exception.</p></div>
+<div class="rule-loose">
+<h3 class="h3-spaced">I wrote down when to change my mind</h3>
+<p class="muted">If the index gets too big, or the test questions start missing, it’s time to look again.</p></div></div></section>
+<section id="life" class="w sec section" aria-labelledby="life-h">
+<div class="section-head">
+<h2 class="h2" id="life-h">Decisions don’t get rewritten</h2>
+<p class="lede">Guidelines say what to do now, so they change. Decisions record what we chose and why, so they get replaced, never edited.</p></div>
+<div class="two" style="display: grid; gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 48px; align-items: center">
+<div class="gp pad" style="background-color: var(--teal); padding: 40px 36px; display: flex; flex-direction: column; gap: 12px">
+<div style="border: 2.6px solid #1d2236; background: #ffffff; color: #1d2236; border-radius: 14px; border-style: dashed; padding: 18px 20px; font-size: 1rem">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px"><span class="strong">Use dropdowns for yes or no</span><span style="background: #dfe2e6; border-radius: 99px; padding: 2px 12px; font-weight: 500">Replaced</span></div></div><svg aria-hidden="true" viewBox="0 0 40 44" style="width: 34px; height: 38px; align-self: center"><path d="M20 3 V36 M8 25 L20 38 L32 25" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<div style="border: 2.6px solid #1d2236; background: #ffffff; color: #1d2236; border-radius: 14px; box-shadow: 0 6px 0 #1d2236; padding: 18px 20px; font-size: 1rem">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px"><span class="strong">Use radio buttons for yes or no</span><span style="background: #f9dc68; border-radius: 99px; padding: 2px 12px; font-weight: 500">Current</span></div></div>
+<p style="margin: 10px 0 0; font-size: 1rem">A made-up example. The old decision stays readable, and points to the new one.</p></div>
+<div style="display: flex; flex-direction: column; gap: 26px">
+<div>
+<h3 class="h3-spaced">Adding is a chat, not a form</h3>
+<p class="muted">Paste some notes. It works out what kind of entry it is, checks for a duplicate, and leaves “TBC” where something’s missing.</p></div>
+<div>
+<h3 class="h3-spaced">Nobody edits alone</h3>
+<p class="muted">Changes stay on the designer’s machine until they submit them. The owner of that area reviews before anything goes live.</p></div>
+<div>
+<h3 class="h3-spaced">No git lessons</h3>
+<p class="muted">The person asking is usually a designer, so it never makes them learn developer words to fix a guideline.</p></div></div></div></section>
+<section id="doors" class="w sec section" aria-labelledby="doors-h">
+<div class="section-head">
+<h2 class="h2" id="doors-h">One shelf, two doors</h2>
+<p class="lede">People shouldn’t have to change tools to find out the rules.</p></div>
+<div class="two" style="display: grid; gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px">
+<div class="rule-loose">
+<h3 class="h3-spaced">In Claude Code</h3>
+<p class="muted">Designers and developers type /kb-ask from whichever project they’re already in.</p></div>
+<div class="rule-loose">
+<h3 class="h3-spaced">Through the Search Bot</h3>
+<p class="muted">The bot I built earlier now answers from the same design guidelines and decisions, on the web and on Telegram. Syncing the two is still a manual step.</p></div></div></section>
+<div class="w section"><a href="design-harness.html" class="gp pad" style="background-color: var(--yel); padding: 36px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; text-decoration: none"><span class="next-text"><span class="next-label">Next case study</span><span class="next-title">Make: Design Harness</span></span><img class="stk" src="assets/stickers/harness.svg" alt="" width="120" height="120" style="--size: 130px; --turn: -5deg"></a></div>
+<section id="contact" class="band contact" aria-labelledby="contact-h">
+<div class="w contact-inner">
+<div class="contact-text">
+<h2 class="h2" id="contact-h">Want to talk shop about component libraries, or cats?</h2>
+<p class="large">Either works. I’m in Singapore.</p>
+<div class="contact-links"><a class="button-dark" href="mailto:yuenyimun@gmail.com">yuenyimun@gmail.com</a><a class="band-link" href="https://www.linkedin.com/in/yuen-yimun/">LinkedIn</a><a class="band-link" href="assets/Resume.pdf">Résumé</a></div></div>
+<div class="flex" aria-hidden="true"><img class="stk" src="assets/stickers/postbox.svg" alt="" width="120" height="120" style="--size: 170px; --turn: -7deg; --sh: #1d2236">
+<div class="contact-cat"><img class="stk" src="assets/stickers/cat.svg" alt="" width="120" height="120" style="--size: 140px; --turn: 9deg; --sh: #1d2236"></div></div></div></section>
+<footer class="w site-footer">Yimun Yuen, UX Engineer and Design System Co-Lead</footer>
+</main>
+</div>
+</body>
+</html>
