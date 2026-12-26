@@ -97,7 +97,6 @@ body { background: var(--bg); }
 .token-value { margin: 8px 0 0; }
 .relative { position: relative; }
 .text-link { font-weight: 600; padding: 10px 0; }
-.app-note { color: var(--mut); padding: 10px 0; }
 .back-link { display: inline-block; font-weight: 500; padding: 10px 0; }
 .note-card { border: 2.6px solid #1d2236; background: #ffffff; color: #1d2236; border-radius: 12px; padding: 12px 16px; }
 .note-card-spaced { border: 2.6px solid #1d2236; background: #ffffff; color: #1d2236; margin: 8px 0 0; border-radius: 12px; padding: 12px 16px; }
