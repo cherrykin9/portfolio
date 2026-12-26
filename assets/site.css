@@ -97,6 +97,7 @@ body { background: var(--bg); }
 .token-value { margin: 8px 0 0; }
 .relative { position: relative; }
 .text-link { font-weight: 600; padding: 10px 0; }
+.app-note { color: var(--mut); padding: 10px 0; }
 .back-link { display: inline-block; font-weight: 500; padding: 10px 0; }
 .note-card { border: 2.6px solid #1d2236; background: #ffffff; color: #1d2236; border-radius: 12px; padding: 12px 16px; }
 .note-card-spaced { border: 2.6px solid #1d2236; background: #ffffff; color: #1d2236; margin: 8px 0 0; border-radius: 12px; padding: 12px 16px; }
@@ -218,6 +219,9 @@ a:hover { color: var(--link); text-decoration-thickness: 5px; }
 .about { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 48px 72px; }
 .about-text { flex: 1 1 520px; max-width: 640px; min-width: 0; display: flex; flex-direction: column; gap: 20px; font-size: 1.25rem; }
 .snapshots { flex: 0 1 360px; display: flex; align-items: flex-start; }
+.shot { margin-top: 48px; }
+.shot img { display: block; width: 100%; height: auto; margin: 0 auto; border: 2.6px solid #1d2236; border-radius: 14px; box-shadow: 0 6px 0 #1d2236; }
+.shot figcaption { margin-top: 14px; }
 .polaroid { flex: none; width: 53%; padding: 10px 10px 12px; background: #ffffff; color: #1d2236; border: 2.6px solid #1d2236; border-radius: 12px; box-shadow: 0 6px 0 var(--sh); rotate: -4deg; }
 .polaroid + .polaroid { width: 49%; margin: 96px 0 0 -4%; rotate: 5deg; }
 .polaroid img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 6px; }
